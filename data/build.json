@@ -71,7 +71,12 @@
         "ship",
         "grave",
         "underground",
-        "yokihouse/livingroom"
+        "yokihouse/livingroom",
+        "yokihouse/hallway",
+        "yokihouse/yokiroom",
+        "yokihouse/spare",
+        "yokihouse/claireroom",
+        "opening"
     ],
     "shaders" : [],
     "targetFrameRate" : -1,

@@ -6,7 +6,10 @@
         "sprites/tilesets/floorboards",
         "sprites/tilesets/yokihouse",
         "sprites/tilesets/ext_common",
-        "sprites/collider"
+        "sprites/collider",
+        "audio/se/door_5",
+        "audio/se/stair_5",
+        "audio/bgm/yokihouse"
     ],
     "gameObjects": [
         {
@@ -39,7 +42,84 @@
                 {
                     "type": "MapConfig",
                     "args": {
-                        "transfers": [],
+                        "transfers": [
+                            {
+                                "scene": 4,
+                                "trigger": 1,
+                                "min": {
+                                    "x": -5,
+                                    "y": 3
+                                },
+                                "max": {
+                                    "x": -4,
+                                    "y": 3
+                                },
+                                "pos": {
+                                    "x": 2,
+                                    "y": -3
+                                }
+                            },
+                            {
+                                "scene": 42,
+                                "min": {
+                                    "x": -5,
+                                    "y": -6
+                                },
+                                "max": {
+                                    "x": -5,
+                                    "y": -6
+                                },
+                                "pos": {
+                                    "x": 1,
+                                    "y": 3
+                                }
+                            },
+                            {
+                                "scene": 42,
+                                "min": {
+                                    "x": -4,
+                                    "y": -6
+                                },
+                                "max": {
+                                    "x": -4,
+                                    "y": -6
+                                },
+                                "pos": {
+                                    "x": 2,
+                                    "y": 3
+                                }
+                            },
+                            {
+                                "scene": 45,
+                                "min": {
+                                    "x": 3,
+                                    "y": -6
+                                },
+                                "max": {
+                                    "x": 3,
+                                    "y": -6
+                                },
+                                "pos": {
+                                    "x": -4,
+                                    "y": 3
+                                }
+                            },
+                            {
+                                "scene": 45,
+                                "min": {
+                                    "x": 4,
+                                    "y": -6
+                                },
+                                "max": {
+                                    "x": 4,
+                                    "y": -6
+                                },
+                                "pos": {
+                                    "x": -3,
+                                    "y": 3
+                                }
+                            }
+                        ],
                         "interactables": []
                     }
                 }

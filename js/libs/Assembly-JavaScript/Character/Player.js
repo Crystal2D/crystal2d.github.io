@@ -119,7 +119,9 @@ class Player extends RPGMovement
         if (this.#keyTransfer == null)
         {
             lookedNode = MapGrid.current.NodeOn(Vector2.Add(this.nodePos, this.lookingAt));
-            this.#keyTransfer = lookedNode.GetOwnerOfType(MapTransfer);
+            const transfer = lookedNode.GetOwnerOfType(MapTransfer);
+
+            if (transfer != null && transfer.trigger === 1) this.#keyTransfer = transfer;
         }
 
         // Get looked at interactable

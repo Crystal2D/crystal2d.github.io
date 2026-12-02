@@ -124,5 +124,19 @@
         "args": {
             "src": "se/laugh.ogg"
         }
+    },
+    {
+        "path": "audio/se/eye_faster2",
+        "type": "AudioClip",
+        "args": {
+            "src": "se/eye_faster2.ogg"
+        }
+    },
+    {
+        "path": "audio/se/strange_laugh",
+        "type": "AudioClip",
+        "args": {
+            "src": "se/strange_laugh.ogg"
+        }
     }
 ]

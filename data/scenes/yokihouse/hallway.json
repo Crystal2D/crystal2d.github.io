@@ -6,7 +6,9 @@
         "sprites/tilesets/floorboards",
         "sprites/tilesets/yokihouse",
         "sprites/tilesets/ext_common",
-        "sprites/collider"
+        "sprites/collider",
+        "audio/se/door_5",
+        "audio/se/stair_5"
     ],
     "gameObjects": [
         {
@@ -17,7 +19,18 @@
                     "type": "Camera"
                 },
                 {
-                    "type": "Viewport"
+                    "type": "CamCtrl",
+                    "args": {
+                        "target": "char_yoki",
+                        "clampMin": {
+                            "x": -0.25,
+                            "y": -0.25
+                        },
+                        "clampMax": {
+                            "x": 4.75,
+                            "y": -0.25
+                        }
+                    }
                 }
             ]
         },
@@ -28,7 +41,102 @@
                 {
                     "type": "MapConfig",
                     "args": {
-                        "transfers": [],
+                        "transfers": [
+                            {
+                                "scene": 41,
+                                "min": {
+                                    "x": 1,
+                                    "y": 5
+                                },
+                                "max": {
+                                    "x": 1,
+                                    "y": 5
+                                },
+                                "pos": {
+                                    "x": -5,
+                                    "y": -5
+                                }
+                            },
+                            {
+                                "scene": 41,
+                                "min": {
+                                    "x": 2,
+                                    "y": 5
+                                },
+                                "max": {
+                                    "x": 2,
+                                    "y": 5
+                                },
+                                "pos": {
+                                    "x": -4,
+                                    "y": -5
+                                }
+                            },
+                            {
+                                "scene": 43,
+                                "trigger": 1,
+                                "min": {
+                                    "x": -3,
+                                    "y": 2
+                                },
+                                "max": {
+                                    "x": -3,
+                                    "y": 2
+                                },
+                                "pos": {
+                                    "x": -3,
+                                    "y": -5
+                                }
+                            },
+                            {
+                                "scene": 43,
+                                "trigger": 1,
+                                "min": {
+                                    "x": -2,
+                                    "y": 2
+                                },
+                                "max": {
+                                    "x": -2,
+                                    "y": 2
+                                },
+                                "pos": {
+                                    "x": -2,
+                                    "y": -5
+                                }
+                            },
+                            {
+                                "scene": 44,
+                                "trigger": 1,
+                                "min": {
+                                    "x": 11,
+                                    "y": 2
+                                },
+                                "max": {
+                                    "x": 11,
+                                    "y": 2
+                                },
+                                "pos": {
+                                    "x": -2,
+                                    "y": -4
+                                }
+                            },
+                            {
+                                "scene": 44,
+                                "trigger": 1,
+                                "min": {
+                                    "x": 12,
+                                    "y": 2
+                                },
+                                "max": {
+                                    "x": 12,
+                                    "y": 2
+                                },
+                                "pos": {
+                                    "x": -1,
+                                    "y": -4
+                                }
+                            }
+                        ],
                         "interactables": []
                     }
                 }
@@ -40,6 +148,19 @@
             "components": [
                 {
                     "type": "Grid"
+                },
+                {
+                    "type": "MapGrid",
+                    "args": {
+                        "min": {
+                            "x": -4,
+                            "y": -1
+                        },
+                        "max": {
+                            "x": 14,
+                            "y": 5
+                        }
+                    }
                 }
             ]
         },

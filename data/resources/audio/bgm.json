@@ -75,5 +75,12 @@
         "args": {
             "src": "bgm/underground.ogg"
         }
+    },
+    {
+        "path": "audio/bgm/nightmare",
+        "type": "AudioClip",
+        "args": {
+            "src": "bgm/nightmare.ogg"
+        }
     }
 ]

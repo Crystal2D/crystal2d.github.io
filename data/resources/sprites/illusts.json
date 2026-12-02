@@ -358,5 +358,53 @@
             "src": "illusts\\remains_2.png",
             "sprite": { "pivot": { } }
         }
+    },
+    {
+        "path": "sprites/illusts/eye_0",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\eye_0.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/eye_1",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\eye_1.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/eye_2",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\eye_2.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/eye_3",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\eye_3.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/eye_4",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\eye_4.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/awake",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\awake.png",
+            "sprite": { "pivot": { } }
+        }
     }
 ]

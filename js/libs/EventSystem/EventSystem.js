@@ -328,6 +328,253 @@ class EventSystem
         switch (id)
         {
             // #region ------------------------------------- special
+            case "opening": {
+                Loader.Ready(43);
+
+                await this.WaitFrameEnd();
+                const playerSpr = Player.instance.GetComponent(SpriteRenderer);
+                playerSpr.color.a = 0;
+
+                await this.Timer(120);
+                AudioManager.instance.PlayBGM("nightmare", 0.3);
+                await this.Timer(120);
+
+                this.dialogueBox.SetBG(1);
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.Close();
+                await this.Timer(60);
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                await this.dialogueBox.Type(LocaleManager.Find(id)[2]);
+                this.dialogueBox.Close();
+                await this.Timer(60);
+                await this.dialogueBox.Type(LocaleManager.Find(id)[3]);
+                await this.dialogueBox.Type(LocaleManager.Find(id)[4]);
+                await this.dialogueBox.Type(LocaleManager.Find(id)[5]);
+                await this.dialogueBox.Type(LocaleManager.Find(id)[6]);
+                await this.dialogueBox.Type(LocaleManager.Find(id)[7]);
+                this.dialogueBox.Close();
+                await this.Timer(50);
+
+                AudioManager.instance.PlaySE("eye_faster2", 0.7, 1.1);
+                await this.Timer(10);
+
+                this.TintAll(new Color(
+                    20 / 255,
+                    10 / 255,
+                    10 / 255,
+                    0
+                ));
+                await this.Timer(4);
+                await this.TintAll(new Color(
+                    90 / 255,
+                    80 / 255,
+                    50 / 255,
+                    0
+                ));
+                await this.Timer(4);
+                await this.TintAll(new Color(
+                    130 / 255,
+                    120 / 255,
+                    90 / 255,
+                    0
+                ));
+                await this.Timer(6);
+
+                await this.illustrator.Set(0, "eye_0", 1);
+
+                await this.TintAll(new Color(
+                    90 / 255,
+                    80 / 255,
+                    50 / 255,
+                    0
+                ));
+                await this.Timer(5);
+                await this.TintAll(Color.clear);
+                await this.Timer(120);
+
+                AudioManager.instance.PlaySE("strange_laugh");
+
+                await this.illustrator.Set(0, "eye_1", 1);
+                await this.Timer(5);
+                await this.illustrator.Set(0, "eye_2", 1);
+                await this.Timer(5);
+                await this.illustrator.Set(0, "eye_3", 1);
+                await this.Timer(5);
+                await this.illustrator.Set(0, "eye_4", 1);
+                await this.Timer(5);
+                await this.illustrator.Set(0, "eye_0", 1);
+
+                AudioManager.instance.FadeOutBGM(5);
+                await this.Timer(120);
+
+                await this.illustrator.Move(0, 200 / 255);
+                await this.Timer(12);
+                await this.illustrator.Move(0, 150 / 255);
+                await this.Timer(12);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(12);
+                await this.illustrator.Move(0, 50 / 255);
+                await this.Timer(12);
+                this.illustrator.Clear(0);
+                await this.Timer(61);
+
+                Player.instance.avoidInputs = true;
+                Player.instance.LookAt(Vector2.down);
+                const transfer = new MapTransfer();
+                transfer.pos = new Vector2(-3, -1);
+                MapTransfer.last = transfer;
+                await this.BlackSwitch(43);
+
+                playerSpr.color.a = 0;
+                const bedTiles = GameObject.Find("tile_Bed");
+                bedTiles.SetActive(false);
+                const bedYoki = RPGMovement.FindChar("yokibed", true);
+                bedYoki.gameObject.SetActive(true);
+
+                await this.Timer(60);
+                this.TintAll(new Color(
+                    -153 / 255,
+                    -153 / 255,
+                    -170 / 255,
+                    0
+                ));
+                Transitioner.instance.Clear();
+                await this.Timer(12);
+                this.TintAll(new Color(
+                    -85 / 255,
+                    -85 / 255,
+                    -102 / 255,
+                    0
+                ));
+                await this.Timer(12);
+                await this.TintAll(Color.clear);
+                await this.Timer(120);
+
+                bedYoki.LookAt(Vector2.right);
+                this.dialogueBox.SetBG(0);
+                this.dialogueBox.SetFace("yoki", "surprised");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[8]);
+                this.dialogueBox.Close();
+                await this.Timer(60);
+                bedYoki.LookAt(Vector2.left);
+                await this.Timer(120);
+
+                AudioManager.instance.PlaySE("land", 0.3, 1.5);
+                bedYoki.LookAt(Vector2.up);
+                await this.Timer(60);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[9]);
+                this.dialogueBox.Close();
+                await this.Timer(30);
+                this.dialogueBox.SetFace("yoki", "disheartened");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[10]);
+                this.dialogueBox.Close();
+                await this.Timer(60);
+
+                AudioManager.instance.PlaySE("crush_1", 0.3, 1.5);
+                bedYoki.LookAt(Vector2.right);
+                await this.Timer(20);
+                this.dialogueBox.SetFace("yoki", "disheartened");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[11]);
+                this.dialogueBox.Close();
+                await this.Timer(60);
+                this.dialogueBox.SetFace("yoki", "disheartened");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[12]);
+                this.dialogueBox.Close();
+                bedYoki.LookAt(Vector2.left);
+                bedYoki.animateIdle = false;
+
+                this.dialogueBox.SetFace("yoki", "annoyed");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[13]);
+                this.dialogueBox.SetFace("yoki", "annoyed");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[14]);
+                this.dialogueBox.Close();
+                await this.Timer(80);
+
+                bedYoki.LookAt(Vector2.right);
+                this.dialogueBox.SetFace("yoki", "think");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[15]);
+                this.dialogueBox.SetFace("yoki", "annoyed");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[16]);
+                this.dialogueBox.Close();
+
+                AudioManager.instance.PlaySE("land", 0.3, 1.5);
+                bedYoki.LookAt(Vector2.up);
+                await this.Timer(20);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[17]);
+                this.dialogueBox.Close();
+
+                this.TintAll(new Color(
+                    -85 / 255,
+                    -85 / 255,
+                    -102 / 255,
+                    0
+                ));
+                await this.Timer(12);
+                this.TintAll(new Color(
+                    -153 / 255,
+                    -153 / 255,
+                    -170 / 255,
+                    0
+                ));
+                await this.Timer(12);
+                this.TintAll(new Color(-1, -1, -1, 0));
+                await this.Timer(60);
+
+                playerSpr.color.a = 1;
+                bedTiles.SetActive(true);
+                bedYoki.gameObject.SetActive(false);
+
+                await this.illustrator.Set(0, "awake", 50 / 255, new Vector2(0, 3));
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 150 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 200 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 1);
+                await this.Timer(30);
+                await this.illustrator.Move(0, null, Vector2.zero, null, 160);
+                await this.Timer(40);
+
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[18]);
+                this.dialogueBox.Close();
+                await this.Timer(40);
+
+                await this.illustrator.Move(0, 200 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 150 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 50 / 255);
+                await this.Timer(8);
+                this.illustrator.Clear(0);
+
+                await this.Timer(60);
+                this.TintAll(new Color(
+                    -153 / 255,
+                    -153 / 255,
+                    -170 / 255,
+                    0
+                ));
+                await this.Timer(12);
+                this.TintAll(new Color(
+                    -85 / 255,
+                    -85 / 255,
+                    -102 / 255,
+                    0
+                ));
+                await this.Timer(12);
+                this.TintAll(Color.clear);
+
+                Player.instance.avoidInputs = false;
+                AudioManager.instance.PlayBGM("yokihouse", 0.2);
+            } break;
+            
             case "hintbird": {
                 await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
                 await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
@@ -6657,6 +6904,46 @@ class EventSystem
             case "21_4":
                 if (event === 1 && this.GetVariable("illusts") === 28 && this.GetVariable("zera_talkcount") === 0) Player.instance.TP(Vector2.Add(Player.instance.gridPos, new Vector2(0, -3)));
                 break;
+            case "4_41":
+                if (event === 0)
+                {
+                    AudioManager.instance.FadeOutBGM(5);
+                    AudioManager.instance.PlaySE("door_5", 0.6, 1.2);
+                }
+                else if (event === 1)
+                {
+                    Player.instance.LookAt(Vector2.down);
+                    AudioManager.instance.PlayBGM("yokihouse", 0.27);
+                }
+                break;
+            case "41_4":
+                if (event === 0)
+                {
+                    AudioManager.instance.FadeOutBGM(5);
+                    AudioManager.instance.PlaySE("door_5", 0.6, 1.2);
+                }
+                else if (event === 1)
+                {
+                    Player.instance.LookAt(Vector2.down);
+                    AudioManager.instance.PlayBGM("forest", 0.2);
+
+                    this.SetSwitch("touchedgrass", true);
+                }
+                break;
+
+            case "41_42":
+            case "42_41":
+            case "41_45":
+            case "45_41":
+                if (event === 0) AudioManager.instance.PlaySE("stair_5", 0.5, 1.1);
+                break;
+
+            case "42_43":
+            case "43_42":
+            case "42_44":
+            case "44_42":
+                if (event === 0) AudioManager.instance.PlaySE("door_5", 0.6, 1.2);
+                break;
 
             case "7_8":
                 if (event === 1 && this.GetSwitch("bird_form")) Player.instance.TP(new Vector2(-6, 7));
@@ -6888,6 +7175,8 @@ class EventSystem
         const renderers = GameObject.FindComponents(Renderer, true).filter(item => !([3, 4, 5]).includes(item.sortingLayer));
 
         for (let i = 0; i < renderers.length; i++) renderers[i].tint = color;
+
+        Camera.main.backgroundColor = color.Duplicate();
 
         await this.Timer(1);
     }

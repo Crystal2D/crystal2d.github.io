@@ -767,6 +767,14 @@
             "texture": "sprites/chars/enemy"
         }
     },
+    {
+        "path": "spritelibs/chars/yoki_bed",
+        "type": "SpriteLibraryAsset",
+        "args": {
+            "mainLibrary": "spritelibs/chars/yoki",
+            "texture": "sprites/chars/yoki_bed"
+        }
+    },
 
     {
         "path": "spritelibs/chars/claireyokifly",

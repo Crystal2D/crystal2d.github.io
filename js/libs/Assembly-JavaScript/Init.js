@@ -8,7 +8,7 @@ class Init extends GameBehavior
 
         FPSMeter.detailed = true;
         FPSMeter.enabled = true;
-        Cursor.visible = false;
+        // Cursor.visible = false;
 
         Crispixels.effect = true;
 

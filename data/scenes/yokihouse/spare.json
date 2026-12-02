@@ -5,7 +5,8 @@
         "sprites/tilesets/walls",
         "sprites/tilesets/floorboards",
         "sprites/tilesets/yokihouse",
-        "sprites/collider"
+        "sprites/collider",
+        "audio/se/door_5"
     ],
     "gameObjects": [
         {
@@ -27,7 +28,38 @@
                 {
                     "type": "MapConfig",
                     "args": {
-                        "transfers": [],
+                        "transfers": [
+                            {
+                                "scene": 42,
+                                "min": {
+                                    "x": -2,
+                                    "y": -5
+                                },
+                                "max": {
+                                    "x": -2,
+                                    "y": -5
+                                },
+                                "pos": {
+                                    "x": 11,
+                                    "y": 1
+                                }
+                            },
+                            {
+                                "scene": 42,
+                                "min": {
+                                    "x": -1,
+                                    "y": -5
+                                },
+                                "max": {
+                                    "x": -1,
+                                    "y": -5
+                                },
+                                "pos": {
+                                    "x": 12,
+                                    "y": 1
+                                }
+                            }
+                        ],
                         "interactables": []
                     }
                 }
@@ -50,12 +82,12 @@
                     "type": "MapGrid",
                     "args": {
                         "min": {
-                            "x": -99,
-                            "y": -99
+                            "x": -4,
+                            "y": -5
                         },
                         "max": {
-                            "x": 99,
-                            "y": 99
+                            "x": 3,
+                            "y": 2
                         }
                     }
                 }

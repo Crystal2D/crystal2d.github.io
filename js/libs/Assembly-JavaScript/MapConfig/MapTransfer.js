@@ -4,7 +4,7 @@ class MapTransfer
 
     // 0: Touch
     // 1: Key
-    trigger = 1;
+    trigger = 0;
 
     scene = 0;
     min = Vector2.zero;

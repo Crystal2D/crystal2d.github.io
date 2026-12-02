@@ -5,7 +5,16 @@
         "sprites/tilesets/walls",
         "sprites/tilesets/floorboards",
         "sprites/tilesets/yokihouse",
-        "sprites/collider"
+        "sprites/collider",
+        "audio/se/door_5",
+        "audio/se/land",
+        "audio/se/crush_1",
+        "audio/bgm/yokihouse",
+        "sprites/illusts/awake",
+        [
+            "sprites/chars/yoki_bed",
+            "spritelibs/chars/yoki_bed"
+        ]
     ],
     "gameObjects": [
         {
@@ -27,7 +36,38 @@
                 {
                     "type": "MapConfig",
                     "args": {
-                        "transfers": [],
+                        "transfers": [
+                            {
+                                "scene": 42,
+                                "min": {
+                                    "x": -3,
+                                    "y": -6
+                                },
+                                "max": {
+                                    "x": -3,
+                                    "y": -6
+                                },
+                                "pos": {
+                                    "x": -3,
+                                    "y": 1
+                                }
+                            },
+                            {
+                                "scene": 42,
+                                "min": {
+                                    "x": -2,
+                                    "y": -6
+                                },
+                                "max": {
+                                    "x": -2,
+                                    "y": -6
+                                },
+                                "pos": {
+                                    "x": -2,
+                                    "y": 1
+                                }
+                            }
+                        ],
                         "interactables": []
                     }
                 }
@@ -50,12 +90,12 @@
                     "type": "MapGrid",
                     "args": {
                         "min": {
-                            "x": -99,
-                            "y": -99
+                            "x": -5,
+                            "y": -6
                         },
                         "max": {
-                            "x": 99,
-                            "y": 99
+                            "x": 4,
+                            "y": 2
                         }
                     }
                 }
@@ -1984,6 +2024,48 @@
                             }
                         ],
                         "sortingLayer": 2
+                    }
+                }
+            ]
+        },
+        {
+            "name": "char_yokibed",
+            "active": false,
+            "id": 7,
+            "transform": {
+                "position": {
+                    "x": -1.75,
+                    "y": 0.25
+                }
+            },
+            "components": [
+                {
+                    "type": "SpriteRenderer",
+                    "args": {
+                        "sprite": {
+                            "texture": "sprites/chars/yoki_bed",
+                            "name": "down-a"
+                        },
+                        "sortingLayer": 1
+                    }
+                },
+                {
+                    "type": "SpriteLibrary",
+                    "args": {
+                        "asset": "spritelibs/chars/yoki_bed"
+                    }
+                },
+                {
+                    "type": "SpriteResolver",
+                    "args": {
+                        "category": "down",
+                        "label": "0"
+                    }
+                },
+                {
+                    "type": "RPGMovement",
+                    "args": {
+                        "moveSpeed": 1
                     }
                 }
             ]

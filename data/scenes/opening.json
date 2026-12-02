@@ -1,7 +1,15 @@
 {
     "name": "Opening Cutscene",
     "resources": [
-        "sprites/tilesets/colors"
+        "sprites/tilesets/colors",
+        "audio/bgm/nightmare",
+        "audio/se/eye_faster2",
+        "sprites/illusts/eye_0",
+        "sprites/illusts/eye_1",
+        "sprites/illusts/eye_2",
+        "sprites/illusts/eye_3",
+        "sprites/illusts/eye_4",
+        "audio/se/strange_laugh"
     ],
     "gameObjects": [
         {
@@ -26,6 +34,12 @@
                         "transfers": [],
                         "interactables": []
                     }
+                },
+                {
+                    "type": "EventAutostart",
+                    "args": {
+                        "event": "opening"
+                    }
                 }
             ]
         },
@@ -46,12 +60,12 @@
                     "type": "MapGrid",
                     "args": {
                         "min": {
-                            "x": -99,
-                            "y": -99
+                            "x": 0,
+                            "y": 0
                         },
                         "max": {
-                            "x": 99,
-                            "y": 99
+                            "x": 0,
+                            "y": 0
                         }
                     }
                 }

@@ -62,29 +62,25 @@ class MapInit extends GameBehavior
         {
             const blankChar = {
                 name: null,
-                pos: { x: 2, y: -3 },
+                pos: { x: 0, y: 0 },
                 dir: { x: 0, y: -1 },
                 moves: []
             };
 
             save = {
                 time: 0,
-                scene: 4,
+                scene: 46,
                 party: [
                     {
                         name: "yoki",
-                        pos: { x: 2, y: -3 },
+                        pos: { x: 0, y: 0 },
                         dir: { x: 0, y: -1 }
                     },
                     blankChar,
                     blankChar,
                     blankChar
                 ],
-                bgm: {
-                    name: "forest",
-                    volume: 0.2,
-                    pitch: 1
-                },
+                bgm: null,
                 switches: [],
                 variables: [],
                 chars: [],

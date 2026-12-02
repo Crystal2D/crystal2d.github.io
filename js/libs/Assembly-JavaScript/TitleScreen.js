@@ -3,6 +3,7 @@ class TitleScreen extends ChoiceBox
     Awake ()
     {
         Loader.Ready(3);
+        Loader.Ready(46);
         Loader.onSwitchStart.Add(() => Transitioner.instance.Clear());
     }
 
