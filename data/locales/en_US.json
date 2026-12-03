@@ -324,20 +324,28 @@
     "I managed to clear my head \nfrom that awful nightmare \nI had earlier.",
     "\\SE[2]...\\SE[1]"
 ],
-
-"yokihouse_yokiroom_opening": [
-    ".............!!!",
-    "...............",
-    "....Another nightmare..",
-    "I've been getting a lot of \nthese lately....",
-    ".\\.\\..\\.\\..",
-    "..I have a feeling HE's behind \nthis one again.",
-    "........",
-    "I don't think I can fall back \nasleep after THAT.",
-    ".\\.\\..\\.\\..",
-    "Well...\nNo use laying around in bed.",
-    "Guess I'll go for a walk to \nclear my mind a bit."
+"yolkhouse_zera_interrupt": [
+    "\\SE[3]How unkind of you to just ignore \nme like that.",
+    "\\SE[1]...",
+    "Oh.\\..\\. Sorry,\\.\\. \nwas that you standing next \nto the front door earlier?",
+    "I didn't notice.",
+    "\\SE[3]You know I don't appreciate\nbeing treated like this.",
+    "It's quite disrespectful.",
+    "\\SE[1]......Like you're one to talk.\\.\\.\nWhen have you ever shown\nany courtesy toward me?",
+    "...",
+    "...........................",
+    "(What's.\\..\\.. with this \nintimidating aura?)",
+    "(Is he really that upset over \nbeing ignored earlier..?)",
+    "(W\\.-why..?\\.\\. Of all things...)",
+    "\\SE[3]I do this for your own good,\nyou know.",
+    "\\SE[1]?",
+    "(Is he talking about the\nnightmares..?)",
+    "\\SE[3]You'll see one day.",
+    "\\SE[1]I don't see how planting \nbad dreams in my head every\nnight is helpful at all.",
+    "\\SE[3]...",
+    "\\SE[1]That guy.\\..\\..\\.\nAs mysterious as ever."
 ],
+
 "yokihouse_yokiroom_window": "It's bright and sunny out.",
 "yokihouse_yokiroom_apples": [
     "Oh...\\.\\. I forgot about these \napples I left here.",
@@ -361,6 +369,13 @@
     "Maybe I should pick up\nsome new clothes sometime\nin town."
 ],
 "yokihouse_yokiroom_lamp": "The sun's out.\\.\\.\nIt's too bright right now\nto use my lamp...",
+"yokihouse_yokiroom_save": "(Should I record stuff?)",
+"yokihouse_yokiroom_save_first": "Maybe writing a journal \nmight help take my mind\noff things...",
+"yokihouse_yokiroom_save_choices": [
+    "Yes",
+    "No"
+],
+"yokihouse_yokiroom_save_no": "I don't have too much to \nwrite about right now\nanyway...",
 "yokihouse_yokiroom_bed": [
     "It's my bed.",
     "Go to sleep?"
@@ -380,7 +395,29 @@
     "No"
 ],
 "yokihouse_yokiroom_bed_yes2": "Well...\\.\\.\nMaybe I just won't have\nany more nightmares...",
-"yokihouse_yokiroom_bed_no2": "Of course...\\.\\.\nI haven't even left the\nroom yet.",
+"yokihouse_yokiroom_bed_good_no": "Hm...\\.\\.\nI think there's still some\nstuff I wanted to do.",
+"yokihouse_yokiroom_bed_good_yes": [
+    "I'm feeling pretty good \nabout heading back to bed.",
+    "But...\\.\\.\nWas there anything else\nI wanted to do..?",
+    "Should I sleep..?"
+],
+"yokihouse_yokiroom_bed_good_yes2": [
+    "Probably not...",
+    "Whatever it was,\\.\\. I'll just\ndo it tomorrow.",
+    "I'm beat."
+],
+"yokihouse_yokiroom_bed_bad_no": [
+    "I'm not feeling too worn \nout yet.",
+    "I don't think I'd sleep\nwell if I went to bed now."
+],
+"yokihouse_yokiroom_bed_bad_yes": [
+    "I'm still feeling a little\nrestless...",
+    "Should I really..?"
+],
+"yokihouse_yokiroom_bed_bad_yes2": [
+    "I guess I walked around\nenough.",
+    "Hopefully it was enough\nfor me to get some better\nsleep."
+],
 "yokihouse_yokiroom_bed_zerad": "...Why do I have a feeling\nI won't be having pleasant\ndreams any time soon.",
 "yokihouse_yokiroom_end": [
     "...",

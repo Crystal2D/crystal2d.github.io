@@ -354,14 +354,15 @@ class RPGMovement extends GridAdjusted
     {
         if (this.lockLook) return;
 
-        dir = dir.normalized;
+        let angle = Math.atan2(dir.y, dir.x) / Math.PI * 180;
+        if (angle < 0) angle += 360;
 
         await CrystalEngine.Wait(() => this._sprResolver != null);
 
-        if (dir.y > 0) this._sprResolver.category = "up";
-        else if (dir.y < 0) this._sprResolver.category = "down";
-        else if (dir.x < 0) this._sprResolver.category = "left";
-        else if (dir.x > 0) this._sprResolver.category = "right";
+        if (angle >= 45 && angle < 135) this._sprResolver.category = "up";
+        else if (angle >= 135 && angle < 225) this._sprResolver.category = "left";
+        else if (angle >= 225 && angle < 315) this._sprResolver.category = "down";
+        else this._sprResolver.category = "right";
     }
 
     LookAt (dir)

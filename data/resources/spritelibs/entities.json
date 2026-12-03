@@ -22,5 +22,13 @@
             "mainLibrary": "spritelibs/chars/butterfly",
             "texture": "sprites/entities/sparkle2"
         }
+    },
+    {
+        "path": "spritelibs/entities/sheet",
+        "type": "SpriteLibraryAsset",
+        "args": {
+            "mainLibrary": "spritelibs/chars/butterfly",
+            "texture": "sprites/entities/sheet"
+        }
     }
 ]

@@ -4,7 +4,26 @@
         "sprites/tilesets/colors",
         "sprites/tilesets/yokihouse",
         "sprites/collider",
-        "audio/se/stair_5"
+        "audio/se/stair_5",
+        [
+            "sprites/chars/claire",
+            "spritelibs/chars/claire"
+        ],
+        "sprites/faces/claire",
+        [
+            "sprites/entities/sheet",
+            "spritelibs/entities/sheet"
+        ],
+        "sprites/illusts/wanted",
+        "audio/se/jump",
+        "sprites/illusts/claire_1",
+        "sprites/illusts/claire_2",
+        "sprites/illusts/claire_3",
+        "sprites/illusts/claire_4",
+        "sprites/illusts/claire_5",
+        "sprites/illusts/claire_quest_1",
+        "sprites/illusts/claire_quest_2",
+        "sprites/illusts/claire_quest_3"
     ],
     "gameObjects": [
         {
@@ -58,7 +77,125 @@
                                 }
                             }
                         ],
-                        "interactables": []
+                        "interactables": [
+                            {
+                                "pos": {
+                                    "x": -6,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_claireroom_broom"
+                            },
+                            {
+                                "pos": {
+                                    "x": -1,
+                                    "y": 2
+                                },
+                                "event": "yokihouse_claireroom_poster"
+                            },
+                            {
+                                "pos": {
+                                    "x": 1,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_claireroom_books"
+                            },
+                            {
+                                "pos": {
+                                    "x": 2,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_claireroom_books"
+                            },
+                            {
+                                "pos": {
+                                    "x": -6,
+                                    "y": -2
+                                },
+                                "event": "yokihouse_claireroom_ingredients"
+                            },
+                            {
+                                "pos": {
+                                    "x": -5,
+                                    "y": -3
+                                },
+                                "event": "yokihouse_claireroom_ingredients_organic"
+                            },
+                            {
+                                "pos": {
+                                    "x": 3,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_claireroom_ingredients_shelf"
+                            },
+                            {
+                                "pos": {
+                                    "x": 4,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_claireroom_ingredients_shelf"
+                            },
+                            {
+                                "pos": {
+                                    "x": 4,
+                                    "y": -1
+                                },
+                                "event": "yokihouse_claireroom_trash"
+                            },
+                            {
+                                "pos": {
+                                    "x": -5,
+                                    "y": -1
+                                },
+                                "event": "yokihouse_claireroom_brew"
+                            },
+                            {
+                                "pos": {
+                                    "x": -4,
+                                    "y": -1
+                                },
+                                "event": "yokihouse_claireroom_brew"
+                            },
+                            {
+                                "pos": {
+                                    "x": -4,
+                                    "y": -2
+                                },
+                                "event": "yokihouse_claireroom_brew"
+                            },
+                            {
+                                "pos": {
+                                    "x": 2,
+                                    "y": -2
+                                },
+                                "event": "yokihouse_claireroom_journal"
+                            },
+                            {
+                                "pos": {
+                                    "x": -3,
+                                    "y": -2
+                                },
+                                "event": "yokihouse_claireroom_claire",
+                                "conditions": [
+                                    {
+                                        "name": "claire_reward",
+                                        "not": true
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": -1,
+                                    "y": -2
+                                },
+                                "event": "yokihouse_claireroom_claire",
+                                "conditions": [
+                                    {
+                                        "name": "claire_reward",
+                                        "not": true
+                                    }
+                                ]
+                            }
+                        ]
                     }
                 }
             ]
@@ -1102,6 +1239,9 @@
                         ],
                         "sortingLayer": 2
                     }
+                },
+                {
+                    "type": "TilemapCollider"
                 }
             ]
         },
@@ -1134,6 +1274,226 @@
                             }
                         ],
                         "sortingLayer": 2
+                    }
+                },
+                {
+                    "type": "TilemapCollider",
+                    "args": {
+                        "type": 1
+                    }
+                },
+                {
+                    "type": "EventConditioner",
+                    "args": {
+                        "conditions": [
+                            {
+                                "name": "claire_reward",
+                                "not": true
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "poster",
+            "id": 7,
+            "transform": {
+                "position": {
+                    "x": -0.25,
+                    "y": 1
+                }
+            },
+            "components": [
+                {
+                    "type": "SpriteRenderer",
+                    "args": {
+                        "sprite": {
+                            "texture": "sprites/entities/sheet",
+                            "name": "b"
+                        },
+                        "sortingLayer": 8
+                    }
+                },
+                {
+                    "type": "SpriteLibrary",
+                    "args": {
+                        "asset": "spritelibs/entities/sheet"
+                    }
+                },
+                {
+                    "type": "SpriteResolver",
+                    "args": {
+                        "category": "down",
+                        "label": "1"
+                    }
+                },
+                {
+                    "type": "Animator",
+                    "args": {
+                        "controller": "anims/entity_ctrl",
+                        "speed": 0.8333333333333334
+                    }
+                },
+                {
+                    "type": "GridAdjusted"
+                }
+            ]
+        },
+        {
+            "name": "char_claire",
+            "id": 8,
+            "transform": {
+                "position": {
+                    "x": -0.75,
+                    "y": -0.75
+                }
+            },
+            "components": [
+                {
+                    "type": "SpriteRenderer",
+                    "args": {
+                        "sprite": {
+                            "texture": "sprites/chars/claire",
+                            "name": "left-a"
+                        },
+                        "sortingLayer": 1
+                    }
+                },
+                {
+                    "type": "SpriteLibrary",
+                    "args": {
+                        "asset": "spritelibs/chars/claire"
+                    }
+                },
+                {
+                    "type": "SpriteResolver",
+                    "args": {
+                        "category": "left",
+                        "label": "0"
+                    }
+                },
+                {
+                    "type": "RPGMovement",
+                    "args": {
+                        "event": "yokihouse_claireroom_claire"
+                    }
+                },
+                {
+                    "type": "EventConditioner",
+                    "args": {
+                        "conditions": [
+                            {
+                                "name": "claire_reward",
+                                "not": true
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "char_claire_out",
+            "id": 9,
+            "transform": {
+                "position": {
+                    "x": -1.25,
+                    "y": 0.75
+                }
+            },
+            "components": [
+                {
+                    "type": "SpriteRenderer",
+                    "args": {
+                        "sprite": {
+                            "texture": "sprites/chars/claire",
+                            "name": "down-b"
+                        },
+                        "sortingLayer": 1
+                    }
+                },
+                {
+                    "type": "SpriteLibrary",
+                    "args": {
+                        "asset": "spritelibs/chars/claire"
+                    }
+                },
+                {
+                    "type": "SpriteResolver",
+                    "args": {
+                        "category": "down",
+                        "label": "1"
+                    }
+                },
+                {
+                    "type": "RPGMovement"
+                },
+                {
+                    "type": "EventConditioner",
+                    "args": {
+                        "conditions": [
+                            {
+                                "name": "claire_reward"
+                            },
+                            {
+                                "type": 1,
+                                "name": "claire_go",
+                                "not": true,
+                                "threshold": 1
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "char_claire_yo",
+            "id": 10,
+            "transform": {
+                "position": {
+                    "x": -1.25,
+                    "y": 3.25
+                }
+            },
+            "components": [
+                {
+                    "type": "SpriteRenderer",
+                    "args": {
+                        "sprite": {
+                            "texture": "sprites/chars/claire",
+                            "name": "down-a"
+                        },
+                        "sortingLayer": 1
+                    }
+                },
+                {
+                    "type": "SpriteLibrary",
+                    "args": {
+                        "asset": "spritelibs/chars/claire"
+                    }
+                },
+                {
+                    "type": "SpriteResolver",
+                    "args": {
+                        "category": "down",
+                        "label": "0"
+                    }
+                },
+                {
+                    "type": "RPGMovement",
+                    "args": {
+                        "animateIdle": false,
+                        "collision": false
+                    }
+                },
+                {
+                    "type": "EventConditioner",
+                    "args": {
+                        "conditions": [
+                            {
+                                "name": "claire_journal"
+                            }
+                        ]
                     }
                 }
             ]

@@ -9,7 +9,8 @@
         "sprites/collider",
         "audio/se/door_5",
         "audio/se/stair_5",
-        "audio/bgm/yokihouse"
+        "audio/bgm/yokihouse",
+        "sprites/illusts/blank2"
     ],
     "gameObjects": [
         {
@@ -57,7 +58,25 @@
                                 "pos": {
                                     "x": 2,
                                     "y": -3
-                                }
+                                },
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "scene": 42,
@@ -102,7 +121,25 @@
                                 "pos": {
                                     "x": -4,
                                     "y": 3
-                                }
+                                },
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "scene": 45,
@@ -117,10 +154,379 @@
                                 "pos": {
                                     "x": -3,
                                     "y": 3
-                                }
+                                },
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
                             }
                         ],
-                        "interactables": []
+                        "interactables": [
+                            {
+                                "pos": {
+                                    "x": -6,
+                                    "y": 2
+                                },
+                                "event": "yokihouse_livingroom_lamp",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": -6,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_livingroom_lamp",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": -7,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_livingroom_lamp",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": -2,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_livingroom_couch",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": -1,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_livingroom_couch",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 0,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_livingroom_couch",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 1,
+                                    "y": 2
+                                },
+                                "event": "yokihouse_livingroom_fridge",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 2,
+                                    "y": 2
+                                },
+                                "event": "yokihouse_livingroom_fridge",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 3,
+                                    "y": 2
+                                },
+                                "event": "yokihouse_livingroom_stove",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 4,
+                                    "y": 2
+                                },
+                                "event": "yokihouse_livingroom_stove",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 5,
+                                    "y": 2
+                                },
+                                "event": "yokihouse_livingroom_fih",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 6,
+                                    "y": 2
+                                },
+                                "event": "yokihouse_livingroom_fih",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 7,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_livingroom_sink",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 7,
+                                    "y": 0
+                                },
+                                "event": "yokihouse_livingroom_sink",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
                     }
                 }
             ]
@@ -2317,6 +2723,9 @@
                         ],
                         "sortingLayer": 2
                     }
+                },
+                {
+                    "type": "TilemapCollider"
                 }
             ]
         }

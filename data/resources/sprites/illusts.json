@@ -406,5 +406,133 @@
             "src": "illusts\\awake.png",
             "sprite": { "pivot": { } }
         }
+    },
+    {
+        "path": "sprites/illusts/wanted",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\wanted.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/claire_1",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\claire_1.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/claire_2",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\claire_2.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/claire_3",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\claire_3.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/claire_4",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\claire_4.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/claire_5",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\claire_5.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/claire_look",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\claire_look.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/claire_quest_1",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\claire_quest_1.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/claire_quest_2",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\claire_quest_2.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/claire_quest_3",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\claire_quest_3.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/zera_talk2_1",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\zera_talk2_1.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/zera_talk2_2",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\zera_talk2_2.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/zera_talk2_3",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\zera_talk2_3.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/zera_talk2_4",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\zera_talk2_4.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/zera_talk2_5",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\zera_talk2_5.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/blank2",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\blank2.png",
+            "sprite": { "pivot": { } }
+        }
     }
 ]

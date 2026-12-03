@@ -21,309 +21,7 @@ class EventSystem
         return this.#variables.size;
     }
 
-    static async #ProcessCommonEvents ()
-    {
-        // Delivering Letters
-        if (this.GetSwitch("j*bbing") && this.GetVariable("letters_delivered") === 3)
-        {
-            this.dialogueBox.CancelClose();
-            this.dialogueBox.SetFace("yoki", "neutral");
-            await this.dialogueBox.Type(LocaleManager.Find("j*bbed")[0]);
-            this.dialogueBox.SetFace("yoki", "look");
-            await this.dialogueBox.Type(LocaleManager.Find("j*bbed")[1]);
-            this.dialogueBox.Close();
-
-            this.SetSwitch("j*bbed", true);
-            this.SetSwitch("j*bbing", false);
-        }
-
-        // Journal Entries
-        if (this.GetSwitch("leftroom"))
-        {
-            if (!this.GetSwitch("journal_pages_1") && this.GetVariable("illusts") === 10)
-            {
-                AudioManager.instance.SaveBGM();
-                AudioManager.instance.FadeOutBGM(1);
-
-                this.dialogueBox.CancelClose();
-                this.dialogueBox.SetFace("yoki", "surprised");
-                await this.dialogueBox.Type(LocaleManager.Find("journal_1")[0]);
-                this.dialogueBox.SetFace("yoki", "neutral");
-                await this.dialogueBox.Type(LocaleManager.Find("journal_1")[1]);
-
-                AudioManager.instance.PlaySE("journal", 0.2);
-
-                await this.dialogueBox.Type(LocaleManager.Find("journal_1")[2]);
-                this.dialogueBox.Close();
-
-                AudioManager.instance.ReplayBGM();
-                this.SetSwitch("journal_pages_1", true);
-            }
-
-            if (!this.GetSwitch("journal_pages_2") && this.GetVariable("illusts") === 20)
-            {
-                AudioManager.instance.SaveBGM();
-                AudioManager.instance.FadeOutBGM(1);
-
-                this.dialogueBox.CancelClose();
-                this.dialogueBox.SetFace("yoki", "surprised");
-                await this.dialogueBox.Type(LocaleManager.Find("journal_2")[0]);
-                this.dialogueBox.SetFace("yoki", "neutral");
-                await this.dialogueBox.Type(LocaleManager.Find("journal_2")[1]);
-
-                AudioManager.instance.PlaySE("journal", 0.2);
-
-                await this.dialogueBox.Type(LocaleManager.Find("journal_2")[2]);
-                this.dialogueBox.Close();
-
-                AudioManager.instance.ReplayBGM();
-                this.SetSwitch("journal_pages_2", true);
-            }
-
-            if (!this.GetSwitch("journal_pages_3") && this.GetVariable("illusts") === 31)
-            {
-                AudioManager.instance.SaveBGM();
-                AudioManager.instance.FadeOutBGM(1);
-
-                this.dialogueBox.CancelClose();
-                this.dialogueBox.SetFace("yoki", "surprised");
-                await this.dialogueBox.Type(LocaleManager.Find("journal_3")[0]);
-                this.dialogueBox.SetFace("yoki", "neutral");
-                await this.dialogueBox.Type(LocaleManager.Find("journal_3")[1]);
-
-                AudioManager.instance.PlaySE("journal", 0.2);
-
-                await this.dialogueBox.Type(LocaleManager.Find("journal_3")[2]);
-                this.dialogueBox.Close();
-
-                AudioManager.instance.ReplayBGM();
-                this.SetSwitch("journal_pages_3", true);
-            }
-        }
-    }
-
-    static AddSwitch (name)
-    {
-        this.#switches.set(name, false);
-    }
-
-    static AddVariable (name)
-    {
-        this.#variables.set(name, 0);
-    }
-
-    static Init ()
-    {
-        // #region ----------------------------------------- SWITCHES
-
-        this.AddSwitch("harp");                  // 0001
-        this.AddSwitch("traveller");             // 0002
-        this.AddSwitch("traveller_help");        // 0003
-        this.AddSwitch("traveller_done");        // 0004
-        this.AddSwitch("traveller_no");          // 0005
-        this.AddSwitch("traveller_lake");        // 0006
-        this.AddSwitch("lake_creature");         // 0007
-        this.AddSwitch("traveller_c1");          // 0008
-        this.AddSwitch("traveller_c2");          // 0009
-        this.AddSwitch("traveller_c3");          // 0010
-        this.AddSwitch("cave_secret");           // 0011
-        this.AddSwitch("carriage");              // 0012
-        this.AddSwitch("fire_wall_1");           // 0013
-        this.AddSwitch("fire_wall_2");           // 0014
-        this.AddSwitch("fire_chestb4solve");     // 0015
-        this.AddSwitch("fire_enemy_1");          // 0016
-        this.AddSwitch("fire_enemy_2");          // 0017
-        this.AddSwitch("fire_puzzlereset");      // 0018
-        this.AddSwitch("ice_void");              // 0019
-        this.AddSwitch("touchedgrass");          // 0020
-
-        this.AddSwitch("zera_left");             // 0021
-        this.AddSwitch("claire");                // 0022
-        this.AddSwitch("claire_quest");          // 0023
-        this.AddSwitch("doc");                   // 0024
-        this.AddSwitch("claire_quest_done");     // 0025
-        this.AddSwitch("claire_reward");         // 0026
-        this.AddSwitch("claire_fly");            // 0027
-        this.AddSwitch("woof_sleep_1");          // 0028
-        this.AddSwitch("woof_sleep_2");          // 0029
-        this.AddSwitch("woof_sleep_3");          // 0030
-        this.AddSwitch("aimottle_1");            // 0031
-        this.AddSwitch("aimottle_2");            // 0032
-        this.AddSwitch("viewed");                // 0033
-        this.AddSwitch("claire_poster");         // 0034
-        this.AddSwitch("stump");                 // 0035
-        this.AddSwitch("caina_cafe");            // 0036
-        this.AddSwitch("sign");                  // 0037
-        this.AddSwitch("zera_athousescene");     // 0038
-        this.AddSwitch("tree_letter");           // 0039
-        this.AddSwitch("snek");                  // 0040
-
-        this.AddSwitch("lighthouse");            // 0041
-        this.AddSwitch("pier");                  // 0042
-        this.AddSwitch("prince_1");              // 0043
-        this.AddSwitch("prince_2");              // 0044
-        this.AddSwitch("prince_3");              // 0045
-        this.AddSwitch("prince_4");              // 0046
-        this.AddSwitch("prince_index");          // 0047
-        this.AddSwitch("tailor");                // 0048
-        this.AddSwitch("tailor_dress");          // 0049
-        this.AddSwitch("treasure");              // 0050
-        this.AddSwitch("prince_parents_1");      // 0051
-        this.AddSwitch("prince_parents_2");      // 0052
-        this.AddSwitch("???");                   // 0053
-        this.AddSwitch("caina_appeared");        // 0054
-        this.AddSwitch("stump_touched");         // 0055
-        this.AddSwitch("caina_sparred");         // 0056
-        this.AddSwitch("j*b");                   // 0057
-        this.AddSwitch("j*bbing");               // 0058
-        this.AddSwitch("j*bbed");                // 0059
-        this.AddSwitch("j*bbed_good");           // 0060
-
-        this.AddSwitch("letter_house_1");        // 0061
-        this.AddSwitch("letter_house_2");        // 0062
-        this.AddSwitch("letter_house_3");        // 0063
-        this.AddSwitch("letter_mail_1");         // 0064
-        this.AddSwitch("letter_mail_2");         // 0065
-        this.AddSwitch("letter_mail_3");         // 0066
-        this.AddSwitch("traveller_village");     // 0067
-        this.AddSwitch("kitty_fight");           // 0068
-        this.AddSwitch("kitty_cat");             // 0069
-        this.AddSwitch("kitty_bye");             // 0070
-        this.AddSwitch("zera_manor");            // 0071
-        this.AddSwitch("dragon_noticed");        // 0072
-        this.AddSwitch("dragon_forest");         // 0073
-        this.AddSwitch("dragon_deeper");         // 0074
-        this.AddSwitch("dragon_transformed");    // 0075
-        this.AddSwitch("dragon_done");           // 0076
-        this.AddSwitch("dragon_talked");         // 0077
-        this.AddSwitch("zera_drink");            // 0078
-        this.AddSwitch("drink");                 // 0079
-        this.AddSwitch("heroes_set");            // 0080
-
-        this.AddSwitch("anotherland");           // 0081
-        this.AddSwitch("adventure_start");       // 0082
-        this.AddSwitch("heroes");                // 0083
-        this.AddSwitch("claire_joins");          // 0084
-        this.AddSwitch("claire_here");           // 0085
-        this.AddSwitch("heroes_betrayel");       // 0086
-        this.AddSwitch("heroes_fight");          // 0087
-        this.AddSwitch("save");                  // 0088
-        this.AddSwitch("adventure_nohotspring"); // 0089
-        this.AddSwitch("adventure_armored");     // 0090
-        this.AddSwitch("heroes_reunite");        // 0091
-        this.AddSwitch("adventure_dizzy");       // 0092
-        this.AddSwitch("adventure_creeps");      // 0093
-        this.AddSwitch("adventure_done");        // 0094
-        this.AddSwitch("heroes_rogue");          // 0095
-        this.AddSwitch("este_warp");             // 0096
-        this.AddSwitch("journal_a");             // 0097
-        this.AddSwitch("journal_b");             // 0098
-        this.AddSwitch("leftroom");              // 0099
-        this.AddSwitch("journal_pages_1");       // 0100
-
-        this.AddSwitch("journal_pages_2");       // 0101
-        this.AddSwitch("journal_pages_3");       // 0102
-        this.AddSwitch("journal_done");          // 0103
-        this.AddSwitch("claire_concern");        // 0104
-        this.AddSwitch("bird_form");             // 0105
-        this.AddSwitch("tem_speach");            // 0106
-        this.AddSwitch("tem_gone");              // 0107
-        this.AddSwitch("woof_venture");          // 0108
-        this.AddSwitch("soldier_overheard");     // 0109
-        this.AddSwitch("librarian");             // 0110
-        this.AddSwitch("blacksmith");            // 0111
-        this.AddSwitch("captain");               // 0112
-        this.AddSwitch("soldier_annoying");      // 0113
-        this.AddSwitch("villager_1");            // 0114
-        this.AddSwitch("villager_2");            // 0115
-        this.AddSwitch("villager_3");            // 0116
-        this.AddSwitch("villager_4");            // 0117
-        this.AddSwitch("soldier_talk_1");        // 0118
-        this.AddSwitch("sailor_1");              // 0119
-        this.AddSwitch("sailor_2");              // 0120
-
-        this.AddSwitch("sailor_3");              // 0121
-        this.AddSwitch("sailor_4");              // 0122
-        this.AddSwitch("soldier_talk_10");       // 0123
-        this.AddSwitch("townsperson_1");         // 0124
-        this.AddSwitch("townsperson_2");         // 0125
-        this.AddSwitch("townsperson_3");         // 0126
-        this.AddSwitch("townsperson_4");         // 0127
-        this.AddSwitch("townsperson_5");         // 0128
-        this.AddSwitch("townsperson_6");         // 0129
-        this.AddSwitch("soldier_talk_11");       // 0130
-        this.AddSwitch("soldier_talk_12");       // 0131
-        this.AddSwitch("guard_1");               // 0132
-        this.AddSwitch("maid_1");                // 0133
-        this.AddSwitch("guard_2");               // 0134
-        this.AddSwitch("highknight");            // 0135
-        this.AddSwitch("sacredknight");          // 0136
-        this.AddSwitch("guard_3");               // 0137
-        this.AddSwitch("guard_4");               // 0138
-        this.AddSwitch("guard_5");               // 0139
-        this.AddSwitch("guard_6");               // 0140
-
-        this.AddSwitch("guard_7");               // 0141
-        this.AddSwitch("butler_1");              // 0142
-        this.AddSwitch("maid_2");                // 0143
-        this.AddSwitch("chef");                  // 0144
-        this.AddSwitch("butler_2");              // 0145
-        this.AddSwitch("soldier_reluctance");    // 0146
-        this.AddSwitch("soldier_talk_20");       // 0147
-        this.AddSwitch("soldier_talk_21");       // 0148
-        this.AddSwitch("soldier_talk_22");       // 0149
-        this.AddSwitch("zera_crystal");          // 0150
-        this.AddSwitch("fbuttler_1");            // 0151
-        this.AddSwitch("fbuttler_2");            // 0152
-        this.AddSwitch("fmaid_3");               // 0153
-        this.AddSwitch("fbuttler_castle");       // 0154
-        this.AddSwitch("fbuttler_kitchen");      // 0155
-        this.AddSwitch("fbuttler_4");            // 0156
-        this.AddSwitch("fmaid_4");               // 0157
-        this.AddSwitch("fbuttler_5");            // 0158
-        this.AddSwitch("frog");                  // 0159
-        this.AddSwitch("forestsoldier_1");       // 0160
-
-        this.AddSwitch("forestsoldier_2");       // 0161
-        this.AddSwitch("zera_bonus");            // 0162
-        this.AddSwitch("claire_journal");        // 0163
-        this.AddSwitch("chest");                 // 0164
-        this.AddSwitch("butterfly");             // 0165
-        this.AddSwitch("aimottle_nigerundayo");  // 0166
-
-        // #endregion
-
-
-        // #region ----------------------------------------- VARIABLES
-
-        this.AddVariable("harp");                // 0001
-        this.AddVariable("traveller_lost");      // 0002
-        this.AddVariable("zera_manor");          // 0003
-        this.AddVariable("illusts");             // 0004
-        this.AddVariable("hors");                // 0005
-        this.AddVariable("carriage_addiction");  // 0006
-        this.AddVariable("claire_go");           // 0007
-        this.AddVariable("zera_athouse");        // 0008
-        this.AddVariable("zera_talkcount");      // 0009
-        this.AddVariable("letters_delivered");   // 0010
-        this.AddVariable("hellbed");             // 0011
-        this.AddVariable("her");                 // 0012
-        this.AddVariable("tem_jump");            // 0013
-
-        // #endregion
-
-
-        // #region ----------------------------------------- ORIGINALLY SELF SWITCHES
-
-        this.AddSwitch("mole");                  // 0167
-        this.AddSwitch("shackghost");            // 0168
-
-        this.AddVariable("fih");                 // 0014
-
-        // #endregion
-    }
-
-    static async Run (id)
+    static async #RunEvent (id)
     {
         switch (id)
         {
@@ -1253,13 +951,14 @@ class EventSystem
                     LocaleManager.Find(`${id}_choices`)[1]
                 ], 1);
 
-                await this.dialogueBox.Close();
-
                 if (choice === 0)
                 {
+                    await this.dialogueBox.Close();
                     SaveScreen.Show();
                     return true;
                 }
+
+                this.dialogueBox.Close();
             } break;
             // #endregion
 
@@ -1608,9 +1307,1100 @@ class EventSystem
 
                 await this.Run("fly");
             } break;
+            case "yolkhouse_zera_interrupt": {
+                Loader.Ready(41);
+
+                this.TintAll(new Color(-1, -1, -1, 0));
+                await this.Timer(60);
+
+                this.dialogueBox.SetBG(1);
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.Close();
+                await this.Timer(60);
+
+                AudioManager.instance.PlayBGM("zera", 0.2);
+
+                await this.illustrator.Set(0, "zera_talk2_1", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 1);
+
+                await this.WaitOk();
+
+                await this.illustrator.Set(1, "zera_talk2_2", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 150 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 200 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 1);
+                await this.Timer(30);
+                this.illustrator.Clear(0);
+
+                this.dialogueBox.SetBG(0);
+                this.dialogueBox.SetFace("yoki", "sweatdrop");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.SetFace("yoki", "annoyed");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[2]);
+                this.dialogueBox.SetFace("yoki", "annoyed");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[3]);
+                this.dialogueBox.SetFace("zera", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[4]);
+                this.dialogueBox.SetFace("zera", "sneer");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[5]);
+                this.dialogueBox.SetFace("yoki", "annoyed");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[6]);
+                this.dialogueBox.SetFace("yoki", "annoyed");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[7]);
+
+                await this.illustrator.Move(1, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 50 / 255);
+                await this.Timer(8);
+                this.illustrator.Clear(1);
+                await this.illustrator.Set(0, "zera_talk2_3", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 1);
+                await this.Timer(20);
+
+                this.dialogueBox.SetFace("yoki", "sweatdrop");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[8]);
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[9]);
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[10]);
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[11]);
+                this.dialogueBox.SetFace("zera", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[12]);
+                this.dialogueBox.SetFace("yoki", "surprised");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[13]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[14]);
+
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Set(0, "zera_talk2_4", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 1);
+                await this.Timer(20);
+
+                this.dialogueBox.SetFace("zera", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[15]);
+                this.dialogueBox.SetFace("yoki", "annoyed");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[16]);
+
+                await this.illustrator.Set(1, "zera_talk2_5", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 1);
+                await this.Timer(20);
+                this.illustrator.Clear(0);
+
+                this.dialogueBox.SetFace("zera", "smile");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[17]);
+                
+                await this.illustrator.Set(0, "blank2", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 150 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 200 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 1);
+                this.illustrator.Clear(1);
+                await this.Timer(30);
+
+                this.dialogueBox.SetFace("yoki", "annoyed");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[18]);
+                this.dialogueBox.Close();
+                
+                AudioManager.instance.FadeOutBGM(2);
+
+                Player.instance.LookAt(Vector2.down);
+                const transfer = new MapTransfer();
+                transfer.pos = new Vector2(-5, 2);
+                MapTransfer.last = transfer;
+                await this.BlackSwitch(41);
+
+                await this.TintAll(new Color(-1, -1, -1, 0));
+                Transitioner.instance.Clear();
+                await this.illustrator.Set(0, "blank2", 200 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 150 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 50 / 255);
+                await this.Timer(8);
+                this.illustrator.Clear(0);
+                await this.Timer(60);
+
+                this.TintAll(new Color(
+                    -80 / 255,
+                    -100 / 255,
+                    -100 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                this.TintAll(new Color(
+                    -40 / 255,
+                    -50 / 255,
+                    -50 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                await this.TintAll(Color.clear);
+            } break;
             // #endregion
 
-            // #region ------------------------------------- yokihouse
+            // #region ------------------------------------- yokihouse_yokiroom
+            case "yokihouse_yokiroom_window":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_yokiroom_apples":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_yokiroom_sched":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[2]);
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_yokiroom_trash":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.SetFace("yoki", "surprised");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[2]);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[3]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[4]);
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_yokiroom_cabinet":
+                this.dialogueBox.SetFace("yoki", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[2]);
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_yokiroom_lamp":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_yokiroom_save": {
+                if (!this.GetSwitch("save"))
+                {
+                    this.SetSwitch("save", true);
+
+                    this.dialogueBox.SetFace("yoki", "unsure smile");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_first`));
+                }
+
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+
+                const choice = await this.DialogueChoice([
+                    LocaleManager.Find(`${id}_choices`)[0],
+                    LocaleManager.Find(`${id}_choices`)[1]
+                ], 1);
+
+                if (choice === 0)
+                {
+                    await this.dialogueBox.Close();
+                    SaveScreen.Show();
+                    return true;
+                }
+
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_no`));
+                this.dialogueBox.Close();
+            } break;
+            case "yokihouse_yokiroom_bed": {
+                if (this.GetVariable("illusts") === 28 && this.GetVariable("zera_talkcount") === 0)
+                {
+                    this.dialogueBox.SetFace("yoki", "unsure");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_zerad`));
+                    this.dialogueBox.Close();
+
+                    await this.Timer(40);
+                    await this.TintAll(new Color(
+                        -50 / 255,
+                        -50 / 255,
+                        -50 / 255,
+                        0
+                    ));
+                    await this.Timer(20);
+                    await this.TintAll(new Color(
+                        -100 / 255,
+                        -100 / 255,
+                        -100 / 255,
+                        0
+                    ));
+                    await this.Timer(20);
+                    await this.TintAll(new Color(
+                        -150 / 255,
+                        -150 / 255,
+                        -150 / 255,
+                        0
+                    ));
+                    await this.Timer(20);
+                    await this.TintAll(new Color(
+                        -200 / 255,
+                        -200 / 255,
+                        -200 / 255,
+                        0
+                    ));
+                    await this.Timer(20);
+                    await this.TintAll(new Color(-1, -1, -1, 0));
+                    await this.Timer(160);
+
+                    // nightmare
+
+                    return true;
+                }
+
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "meditative");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1], true);
+
+                const choice = await this.DialogueChoice([
+                    LocaleManager.Find(`${id}_choices`)[0],
+                    LocaleManager.Find(`${id}_choices`)[1]
+                ], 1);
+
+                if (choice === 0)
+                {
+                    if (!this.GetSwitch("leftroom"))
+                    {
+                        this.dialogueBox.SetFace("yoki", "unsure smile");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_yes`)[0]);
+                        this.dialogueBox.SetFace("yoki", "unsure smile");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_yes`)[1]);
+                        this.dialogueBox.SetFace("yoki", "look");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_yes`)[2], true);
+                    }
+                    else if (this.GetVariable("illusts") > 19)
+                    {
+                        this.dialogueBox.SetFace("yoki", "smile");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_good_yes`)[0]);
+                        this.dialogueBox.SetFace("yoki", "look");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_good_yes`)[1]);
+                        this.dialogueBox.SetFace("yoki", "look");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_good_yes`)[2], true);
+                    }
+                    else
+                    {
+                        this.dialogueBox.SetFace("yoki", "unsure smile");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_bad_yes`)[0]);
+                        this.dialogueBox.SetFace("yoki", "look");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_bad_yes`)[1], true);
+                    }
+
+                    const choice2 = await this.DialogueChoice([
+                        LocaleManager.Find(`${id}_choices2`)[0],
+                        LocaleManager.Find(`${id}_choices2`)[1]
+                    ], 1);
+
+                    if (choice2 === 0)
+                    {
+                        AudioManager.instance.FadeOutBGM(1);
+
+                        if (!this.GetSwitch("leftroom"))
+                        {
+                            this.dialogueBox.SetFace("yoki", "unsure smile");
+                            await this.dialogueBox.Type(LocaleManager.Find(`${id}_yes2`));
+                        }
+                        else if (this.GetVariable("illusts") > 19)
+                        {
+                            this.dialogueBox.SetFace("yoki", "look");
+                            await this.dialogueBox.Type(LocaleManager.Find(`${id}_good_yes2`)[0]);
+                            this.dialogueBox.SetFace("yoki", "look");
+                            await this.dialogueBox.Type(LocaleManager.Find(`${id}_good_yes2`)[1]);
+                            this.dialogueBox.SetFace("yoki", "unsure smile");
+                            await this.dialogueBox.Type(LocaleManager.Find(`${id}_good_yes2`)[2]);
+                        }
+                        else
+                        {
+                            this.dialogueBox.SetFace("yoki", "unsure smile");
+                            await this.dialogueBox.Type(LocaleManager.Find(`${id}_bad_yes2`)[0]);
+                            this.dialogueBox.SetFace("yoki", "unsure smile");
+                            await this.dialogueBox.Type(LocaleManager.Find(`${id}_bad_yes2`)[1]);
+                        }
+
+                        this.dialogueBox.Close();
+                        await this.Timer(40);
+                        await this.TintAll(new Color(
+                            -50 / 255,
+                            -50 / 255,
+                            -50 / 255,
+                            0
+                        ));
+                        await this.Timer(20);
+                        await this.TintAll(new Color(
+                            -100 / 255,
+                            -100 / 255,
+                            -100 / 255,
+                            0
+                        ));
+                        await this.Timer(20);
+                        await this.TintAll(new Color(
+                            -150 / 255,
+                            -150 / 255,
+                            -150 / 255,
+                            0
+                        ));
+                        await this.Timer(20);
+                        await this.TintAll(new Color(
+                            -200 / 255,
+                            -200 / 255,
+                            -200 / 255,
+                            0
+                        ));
+                        await this.Timer(20);
+                        await this.TintAll(new Color(-1, -1, -1, 0));
+                        await this.Timer(160);
+
+                        // if (this.GetVariable("illusts") > 19) good
+                        // else bad
+
+                        return true;
+                    }
+                }
+
+                if (!this.GetSwitch("leftroom"))
+                {
+                    this.dialogueBox.SetFace("yoki", "unsure smile");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_no`));
+                }
+                else if (this.GetVariable("illusts") > 19)
+                {
+                    this.dialogueBox.SetFace("yoki", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_good_no`));
+                }
+                else
+                {
+                    this.dialogueBox.SetFace("yoki", "unsure smile");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_bad_no`)[0]);
+                    this.dialogueBox.SetFace("yoki", "unsure smile");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_bad_no`)[1]);
+                }
+
+                this.dialogueBox.Close();
+            } break;
+            // #endregion
+
+            // #region ------------------------------------- yokihouse_hallway
+            case "yokihouse_hallway_painting":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_hallway_landscape":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_hallway_lamp":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_hallway_window":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_hallway_broom":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.Close();
+                break;
+            // #endregion
+
+            // #region ------------------------------------- yokihouse_spare
+            case "yokihouse_spare_broom":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_spare_cabinet":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_spare_photo":
+                this.dialogueBox.SetFace("yoki", "disheartened");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_spare_bed":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "think");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.SetFace("yoki", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[2]);
+                this.dialogueBox.SetFace("yoki", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[3]);
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_spare_journal":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.SetFace("yoki", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[2]);
+                this.dialogueBox.SetFace("yoki", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[3]);
+                this.dialogueBox.Close();
+                break;
+            // #endregion
+
+            // #region ------------------------------------- yokihouse_livingroom
+            case "yokihouse_livingroom_lamp":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_livingroom_couch":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[2]);
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_livingroom_fridge":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_livingroom_stove":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_livingroom_fih":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_livingroom_sink":
+                this.dialogueBox.SetFace("yoki", "think");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            // #endregion
+
+            // #region ------------------------------------- yokihouse_claireroom
+            case "yokihouse_claireroom_broom":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_claireroom_poster":
+                await this.TintAll(new Color(
+                    -40 / 255,
+                    -50 / 255,
+                    -50 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                await this.TintAll(new Color(
+                    -80 / 255,
+                    -100 / 255,
+                    -100 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                await this.TintAll(new Color(-1, -1, -1, 0));
+
+                await this.illustrator.Set(0, "wanted", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 1);
+                await this.Timer(40);
+
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+
+                if (!this.GetSwitch("claire_reward"))
+                {
+                    this.dialogueBox.SetFace("claire", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_claire`));
+                }
+                
+                this.dialogueBox.Close();
+
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 50 / 255);
+                await this.Timer(8);
+                this.illustrator.Clear(0);
+                await this.Timer(20);
+
+                await this.TintAll(new Color(
+                    -80 / 255,
+                    -100 / 255,
+                    -100 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                await this.TintAll(new Color(
+                    -40 / 255,
+                    -50 / 255,
+                    -50 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                await this.TintAll(Color.clear);
+
+                if (!this.GetSwitch("claire_poster"))
+                {
+                    this.SetSwitch("claire_poster", true);
+                    this.AddToVariable("illusts");
+                }
+                break;
+            case "yokihouse_claireroom_books":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[2]);
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_claireroom_ingredients":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_claireroom_ingredients_organic":
+                this.dialogueBox.SetFace("yoki", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_claireroom_ingredients_shelf":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_claireroom_trash":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_claireroom_brew":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+
+                if (!this.GetSwitch("claire_reward"))
+                {
+                    this.dialogueBox.SetFace("claire", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_claire`)[0]);
+                    this.dialogueBox.SetFace("yoki", "unsure");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_claire`)[1]);
+                }
+
+                this.dialogueBox.Close();
+                break;
+            case "yokihouse_claireroom_journal": {
+                if (!this.GetSwitch("claire_reward"))
+                {
+                    RPGMovement.FindChar("claire").LookAtPlayer();
+
+                    this.dialogueBox.SetFace("claire", "sigh");
+                    await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                    this.dialogueBox.SetFace("claire", "sigh");
+                    await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                    this.dialogueBox.SetFace("yoki", "unsure smile");
+                    await this.dialogueBox.Type(LocaleManager.Find(id)[2]);
+                    this.dialogueBox.SetFace("claire", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(id)[3]);
+                    this.dialogueBox.SetFace("claire", "sigh");
+                    await this.dialogueBox.Type(LocaleManager.Find(id)[4]);
+                    this.dialogueBox.SetFace("yoki", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(id)[5]);
+                    this.dialogueBox.SetFace("claire", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(id)[6]);
+                    this.dialogueBox.SetFace("yoki", "unsure smile");
+                    await this.dialogueBox.Type(LocaleManager.Find(id)[7]);
+                    this.dialogueBox.Close();
+                    return;
+                }
+
+                this.SetSwitch("claire_journal", true);
+                const claire = RPGMovement.FindChar("claire_yo", true);
+                const claireSpr = claire.GetComponent(SpriteRenderer);
+                claireSpr.color.a = 0;
+                claire.moveSpeed = 6;
+                await claire.MoveTowards(Vector2.down);
+                claireSpr.color.a = 1;
+                await claire.MoveTowards(Vector2.down);
+                await claire.MoveTowards(Vector2.down);
+                await claire.MoveTowards(Vector2.down);
+                await claire.MoveTowards(Vector2.down);
+                claire.moveSpeed = 4;
+
+                AudioManager.instance.PlaySE("jump", 0.9, 1.5);
+                await claire.Jump();
+                AudioManager.instance.PlaySE("jump", 0.9, 1.5);
+                await claire.Jump();
+
+                this.dialogueBox.SetFace("claire", "sigh");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_real`)[0]);
+                this.dialogueBox.SetFace("claire", "sigh");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_real`)[1]);
+                this.dialogueBox.Close();
+
+                claire.moveSpeed = 6;
+                await claire.MoveTowards(Vector2.up);
+                await claire.MoveTowards(Vector2.up);
+                await claire.MoveTowards(Vector2.up);
+                await claire.MoveTowards(Vector2.up);
+                claireSpr.color.a = 0;
+                await claire.MoveTowards(Vector2.up);
+                claire.moveSpeed = 4;
+                this.SetSwitch("claire_journal", false);
+            } break;
+            case "yokihouse_claireroom_claire": {
+                RPGMovement.FindChar("claire").LookAtPlayer();
+
+                if (this.GetSwitch("claire_quest_done"))
+                {
+                    await this.TintAll(new Color(
+                        -40 / 255,
+                        -50 / 255,
+                        -50 / 255,
+                        0
+                    ));
+                    await this.Timer(8);
+                    await this.TintAll(new Color(
+                        -80 / 255,
+                        -100 / 255,
+                        -100 / 255,
+                        0
+                    ));
+                    await this.Timer(8);
+                    await this.TintAll(new Color(-1, -1, -1, 0));
+                
+                    await this.illustrator.Set(0, "claire_quest_1", 50 / 255);
+                    await this.Timer(8);
+                    await this.illustrator.Move(0, 100 / 255);
+                    await this.Timer(8);
+                    await this.illustrator.Move(0, 1);
+                    await this.Timer(20);
+
+                    this.dialogueBox.SetFace("claire", "happy");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[0]);
+                    this.dialogueBox.SetFace("yoki", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[1]);
+                    this.dialogueBox.SetFace("yoki", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[2]);
+                    this.dialogueBox.SetFace("claire", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[3]);
+                    this.dialogueBox.SetFace("yoki", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[4]);
+                    this.dialogueBox.SetFace("yoki", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[5]);
+
+                    await this.illustrator.Set(1, "claire_quest_2", 50 / 255);
+                    await this.Timer(8);
+                    await this.illustrator.Move(1, 100 / 255);
+                    await this.Timer(8);
+                    await this.illustrator.Move(1, 1);
+                    await this.Timer(20);
+
+                    AudioManager.instance.SaveBGM();
+                    AudioManager.instance.FadeOutBGM(1);
+
+                    this.dialogueBox.SetFace("claire", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[6]);
+                    this.dialogueBox.SetFace("yoki", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[7]);
+                    this.dialogueBox.SetFace("claire", "down");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[8]);
+
+                    await this.illustrator.Move(1, 100 / 255);
+                    await this.Timer(8);
+                    await this.illustrator.Move(1, 50 / 255);
+                    await this.Timer(8);
+                    this.illustrator.Clear(1);
+
+                    AudioManager.instance.ReplayBGM();
+
+                    this.dialogueBox.SetFace("claire", "happy");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[9]);
+                    
+                    await this.illustrator.Set(1, "claire_quest_3", 50 / 255);
+                    await this.Timer(8);
+                    await this.illustrator.Move(1, 100 / 255);
+                    await this.Timer(8);
+                    await this.illustrator.Move(1, 1);
+                    await this.Timer(20);
+
+                    this.dialogueBox.SetFace("claire", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[10]);
+                    this.dialogueBox.SetFace("claire", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[11]);
+                    this.dialogueBox.SetFace("yoki", "surprised");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[12]);
+                    this.dialogueBox.SetFace("claire", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[13]);
+                    this.dialogueBox.SetFace("claire", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[14]);
+                    this.dialogueBox.SetFace("claire", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[15]);
+                    this.dialogueBox.SetFace("claire", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[16]);
+
+                    await this.illustrator.Set(0, "claire_quest_2", 50 / 255);
+                    await this.Timer(8);
+                    await this.illustrator.Move(0, 100 / 255);
+                    await this.Timer(8);
+                    await this.illustrator.Move(0, 1);
+                    await this.Timer(20);
+                    this.illustrator.Clear(1);
+
+                    this.dialogueBox.SetFace("claire", "aghast");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[17]);
+                    this.dialogueBox.SetFace("yoki", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[18]);
+
+                    Player.instance.LookAt(Vector2.up);
+                    this.SetSwitch("claire_reward", true);
+
+                    await this.illustrator.Move(0, 100 / 255);
+                    await this.Timer(8);
+                    await this.illustrator.Move(0, 50 / 255);
+                    await this.Timer(8);
+                    this.illustrator.Clear(0);
+                    await this.Timer(20);
+
+                    await this.TintAll(new Color(
+                        -80 / 255,
+                        -100 / 255,
+                        -100 / 255,
+                        0
+                    ));
+                    await this.Timer(8);
+                    await this.TintAll(new Color(
+                        -40 / 255,
+                        -50 / 255,
+                        -50 / 255,
+                        0
+                    ));
+                    await this.Timer(8);
+                    await this.TintAll(Color.clear);
+
+                    this.dialogueBox.SetFace("claire", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[19]);
+                    this.dialogueBox.SetFace("claire", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[20]);
+                    this.dialogueBox.SetFace("claire", "happy");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[21]);
+                    this.dialogueBox.SetFace("claire", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[22]);
+                    this.dialogueBox.SetFace("claire", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_done`)[23]);
+                    this.dialogueBox.Close();
+
+                    const claire = RPGMovement.FindChar("claire_out", true);
+                    await claire.MoveTowards(Vector2.up);
+                    await claire.MoveTowards(Vector2.up);
+                    await claire.MoveTowards(Vector2.up);
+                    await claire.MoveTowards(Vector2.up);
+
+                    this.AddToVariable("claire_go");
+                    this.AddToVariable("illusts");
+                    return;
+                }
+
+                if (this.GetSwitch("claire"))
+                {
+                    if (this.GetSwitch("claire_quest"))
+                    {
+                        this.dialogueBox.SetFace("claire", "neutral");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_check`)[0]);
+                        this.dialogueBox.SetFace("claire", "neutral");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_check`)[1]);
+                        this.dialogueBox.SetFace("yoki", "look");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_check`)[2]);
+                        this.dialogueBox.SetFace("claire", "sigh");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_check`)[3]);
+                        this.dialogueBox.Close();
+                        return;
+                    }
+                    
+                    this.dialogueBox.SetFace("claire", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_${this.GetSwitch("touchedgrass") ? "" : "no"}outside`));
+
+                    this.dialogueBox.SetFace("claire", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest`));
+
+                    if (this.GetSwitch("doc"))
+                    {
+                        this.dialogueBox.SetFace("yoki", "look");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_doc`)[0]);
+                        this.dialogueBox.SetFace("claire", "aghast");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_doc`)[1]);
+                        this.dialogueBox.SetFace("claire", "down");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_doc`)[2]);
+                        this.dialogueBox.SetFace("yoki", "sweatdrop");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_doc`)[3]);
+                        this.dialogueBox.SetFace("claire", "happy");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_doc`)[4]);
+                    }
+                    else
+                    {
+                        this.dialogueBox.SetFace("yoki", "look");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_nodoc`)[0]);
+                        this.dialogueBox.SetFace("claire", "happy");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_quest_nodoc`)[1]);
+                    }
+
+                    this.dialogueBox.Close();
+                    this.SetSwitch("claire_quest", true);
+                    return;
+                }
+
+                await this.TintAll(new Color(
+                    -40 / 255,
+                    -50 / 255,
+                    -50 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                await this.TintAll(new Color(
+                    -80 / 255,
+                    -100 / 255,
+                    -100 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                await this.TintAll(new Color(-1, -1, -1, 0));
+
+                await this.illustrator.Set(0, "claire_1", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 1);
+                await this.Timer(20);
+
+                this.dialogueBox.SetFace("claire", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[0]);
+                this.dialogueBox.SetFace("claire", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[1]);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[2]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[3]);
+                this.dialogueBox.SetFace("yoki", "meditative");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[4]);
+                this.dialogueBox.SetFace("claire", "sad");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[5]);
+                this.dialogueBox.SetFace("claire", "sad");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[6]);
+                this.dialogueBox.SetFace("yoki", "disheartened");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[7]);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[8]);
+                this.dialogueBox.SetFace("yoki", "think");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[9]);
+                this.dialogueBox.SetFace("yoki", "disheartened");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[10]);
+                this.dialogueBox.SetFace("claire", "down");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[11]);
+                this.dialogueBox.SetFace("claire", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[12]);
+
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Set(0, "claire_2", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 1);
+                await this.Timer(20);
+
+                this.dialogueBox.SetFace("claire", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[13]);
+                this.dialogueBox.SetFace("claire", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1a`)[14]);
+
+                if (this.GetSwitch("touchedgrass"))
+                {
+                    this.dialogueBox.SetFace("yoki", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_1_outside`)[0]);
+                    this.dialogueBox.SetFace("yoki", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_1_outside`)[1]);
+                    this.dialogueBox.SetFace("claire", "aghast");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_1_outside`)[2]);
+
+                    if (this.GetSwitch("zera_left"))
+                    {
+                        this.dialogueBox.SetFace("yoki", "look");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_1_byezera`)[0]);
+                        this.dialogueBox.SetFace("yoki", "neutral");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_1_byezera`)[1]);
+                        this.dialogueBox.SetFace("claire", "look");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_1_byezera`)[2]);
+                    }
+                    else
+                    {
+                        this.dialogueBox.SetFace("yoki", "look");
+                        await this.dialogueBox.Type(LocaleManager.Find(`${id}_1_zera`));
+                    }
+                }
+                else
+                {
+                    this.dialogueBox.SetFace("yoki", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_1_nooutside`)[0]);
+                    this.dialogueBox.SetFace("yoki", "neutral");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_1_nooutside`)[1]);
+                    this.dialogueBox.SetFace("claire", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_1_nooutside`)[2]);
+                    this.dialogueBox.SetFace("yoki", "annoyed");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_1_nooutside`)[3]);
+                }
+
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[0]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[1]);
+
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Set(0, "claire_3", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 1);
+                await this.Timer(20);
+
+                this.dialogueBox.SetFace("claire", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[2]);
+                this.dialogueBox.SetFace("claire", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[3]);
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[4]);
+                this.dialogueBox.SetFace("claire", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[5]);
+                this.dialogueBox.SetFace("claire", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[6]);
+                this.dialogueBox.SetFace("claire", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[7]);
+                this.dialogueBox.SetFace("claire", "sigh");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[8]);
+
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Set(0, "claire_4", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 1);
+                await this.Timer(20);
+
+                this.dialogueBox.SetFace("yoki", "think");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[9]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[10]);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[11]);
+
+                await this.illustrator.Set(1, "claire_5", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 1);
+                this.illustrator.Clear(0);
+                await this.Timer(20);
+
+                this.dialogueBox.SetFace("claire", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[12]);
+                this.dialogueBox.SetFace("claire", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[13]);
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1b`)[14]);
+
+                await this.illustrator.Move(1, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 50 / 255);
+                await this.Timer(8);
+                this.illustrator.Clear(1);
+                await this.Timer(20);
+
+                await this.TintAll(new Color(
+                    -80 / 255,
+                    -100 / 255,
+                    -100 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                await this.TintAll(new Color(
+                    -40 / 255,
+                    -50 / 255,
+                    -50 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                await this.TintAll(Color.clear);
+
+                this.AddToVariable("illusts");
+                this.SetSwitch("claire", true);
+            } break;
             // #endregion
 
             // #region ------------------------------------- forest_view
@@ -4640,8 +5430,7 @@ class EventSystem
                 this.AddToVariable("hors");
                 break;
             case "villageride_ride": {
-                if (Player.instance.gridPos.y > 0) RPGMovement.FindChar("driver").LookAt(Vector2.left);
-                else RPGMovement.FindChar("driver").LookAtPlayer();
+                RPGMovement.FindChar("driver").LookAtPlayer();
 
                 if (this.GetVariable("carriage_addiction") >= 4)
                 {
@@ -6881,8 +7670,315 @@ class EventSystem
                 break;
             // #endregion
         }
+    }
 
+    static async #ProcessCommonEvents ()
+    {
+        // Delivering Letters
+        if (this.GetSwitch("j*bbing") && this.GetVariable("letters_delivered") === 3)
+        {
+            this.dialogueBox.CancelClose();
+            this.dialogueBox.SetFace("yoki", "neutral");
+            await this.dialogueBox.Type(LocaleManager.Find("j*bbed")[0]);
+            this.dialogueBox.SetFace("yoki", "look");
+            await this.dialogueBox.Type(LocaleManager.Find("j*bbed")[1]);
+            this.dialogueBox.Close();
+
+            this.SetSwitch("j*bbed", true);
+            this.SetSwitch("j*bbing", false);
+        }
+
+        // Journal Entries
+        if (this.GetSwitch("leftroom"))
+        {
+            if (!this.GetSwitch("journal_pages_1") && this.GetVariable("illusts") === 10)
+            {
+                AudioManager.instance.SaveBGM();
+                AudioManager.instance.FadeOutBGM(1);
+
+                this.dialogueBox.CancelClose();
+                this.dialogueBox.SetFace("yoki", "surprised");
+                await this.dialogueBox.Type(LocaleManager.Find("journal_1")[0]);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find("journal_1")[1]);
+
+                AudioManager.instance.PlaySE("journal", 0.2);
+
+                await this.dialogueBox.Type(LocaleManager.Find("journal_1")[2]);
+                this.dialogueBox.Close();
+
+                AudioManager.instance.ReplayBGM();
+                this.SetSwitch("journal_pages_1", true);
+            }
+
+            if (!this.GetSwitch("journal_pages_2") && this.GetVariable("illusts") === 20)
+            {
+                AudioManager.instance.SaveBGM();
+                AudioManager.instance.FadeOutBGM(1);
+
+                this.dialogueBox.CancelClose();
+                this.dialogueBox.SetFace("yoki", "surprised");
+                await this.dialogueBox.Type(LocaleManager.Find("journal_2")[0]);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find("journal_2")[1]);
+
+                AudioManager.instance.PlaySE("journal", 0.2);
+
+                await this.dialogueBox.Type(LocaleManager.Find("journal_2")[2]);
+                this.dialogueBox.Close();
+
+                AudioManager.instance.ReplayBGM();
+                this.SetSwitch("journal_pages_2", true);
+            }
+
+            if (!this.GetSwitch("journal_pages_3") && this.GetVariable("illusts") === 31)
+            {
+                AudioManager.instance.SaveBGM();
+                AudioManager.instance.FadeOutBGM(1);
+
+                this.dialogueBox.CancelClose();
+                this.dialogueBox.SetFace("yoki", "surprised");
+                await this.dialogueBox.Type(LocaleManager.Find("journal_3")[0]);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find("journal_3")[1]);
+
+                AudioManager.instance.PlaySE("journal", 0.2);
+
+                await this.dialogueBox.Type(LocaleManager.Find("journal_3")[2]);
+                this.dialogueBox.Close();
+
+                AudioManager.instance.ReplayBGM();
+                this.SetSwitch("journal_pages_3", true);
+            }
+        }
+    }
+
+    static AddSwitch (name)
+    {
+        this.#switches.set(name, false);
+    }
+
+    static AddVariable (name)
+    {
+        this.#variables.set(name, 0);
+    }
+
+    static Init ()
+    {
+        // #region ----------------------------------------- SWITCHES
+
+        this.AddSwitch("harp");                  // 0001
+        this.AddSwitch("traveller");             // 0002
+        this.AddSwitch("traveller_help");        // 0003
+        this.AddSwitch("traveller_done");        // 0004
+        this.AddSwitch("traveller_no");          // 0005
+        this.AddSwitch("traveller_lake");        // 0006
+        this.AddSwitch("lake_creature");         // 0007
+        this.AddSwitch("traveller_c1");          // 0008
+        this.AddSwitch("traveller_c2");          // 0009
+        this.AddSwitch("traveller_c3");          // 0010
+        this.AddSwitch("cave_secret");           // 0011
+        this.AddSwitch("carriage");              // 0012
+        this.AddSwitch("fire_wall_1");           // 0013
+        this.AddSwitch("fire_wall_2");           // 0014
+        this.AddSwitch("fire_chestb4solve");     // 0015
+        this.AddSwitch("fire_enemy_1");          // 0016
+        this.AddSwitch("fire_enemy_2");          // 0017
+        this.AddSwitch("fire_puzzlereset");      // 0018
+        this.AddSwitch("ice_void");              // 0019
+        this.AddSwitch("touchedgrass");          // 0020
+
+        this.AddSwitch("zera_left");             // 0021
+        this.AddSwitch("claire");                // 0022
+        this.AddSwitch("claire_quest");          // 0023
+        this.AddSwitch("doc");                   // 0024
+        this.AddSwitch("claire_quest_done");     // 0025
+        this.AddSwitch("claire_reward");         // 0026
+        this.AddSwitch("claire_fly");            // 0027
+        this.AddSwitch("woof_sleep_1");          // 0028
+        this.AddSwitch("woof_sleep_2");          // 0029
+        this.AddSwitch("woof_sleep_3");          // 0030
+        this.AddSwitch("aimottle_1");            // 0031
+        this.AddSwitch("aimottle_2");            // 0032
+        this.AddSwitch("viewed");                // 0033
+        this.AddSwitch("claire_poster");         // 0034
+        this.AddSwitch("stump");                 // 0035
+        this.AddSwitch("caina_cafe");            // 0036
+        this.AddSwitch("sign");                  // 0037
+        this.AddSwitch("zera_athousescene");     // 0038
+        this.AddSwitch("tree_letter");           // 0039
+        this.AddSwitch("snek");                  // 0040
+
+        this.AddSwitch("lighthouse");            // 0041
+        this.AddSwitch("pier");                  // 0042
+        this.AddSwitch("prince_1");              // 0043
+        this.AddSwitch("prince_2");              // 0044
+        this.AddSwitch("prince_3");              // 0045
+        this.AddSwitch("prince_4");              // 0046
+        this.AddSwitch("prince_index");          // 0047
+        this.AddSwitch("tailor");                // 0048
+        this.AddSwitch("tailor_dress");          // 0049
+        this.AddSwitch("treasure");              // 0050
+        this.AddSwitch("prince_parents_1");      // 0051
+        this.AddSwitch("prince_parents_2");      // 0052
+        this.AddSwitch("???");                   // 0053
+        this.AddSwitch("caina_appeared");        // 0054
+        this.AddSwitch("stump_touched");         // 0055
+        this.AddSwitch("caina_sparred");         // 0056
+        this.AddSwitch("j*b");                   // 0057
+        this.AddSwitch("j*bbing");               // 0058
+        this.AddSwitch("j*bbed");                // 0059
+        this.AddSwitch("j*bbed_good");           // 0060
+
+        this.AddSwitch("letter_house_1");        // 0061
+        this.AddSwitch("letter_house_2");        // 0062
+        this.AddSwitch("letter_house_3");        // 0063
+        this.AddSwitch("letter_mail_1");         // 0064
+        this.AddSwitch("letter_mail_2");         // 0065
+        this.AddSwitch("letter_mail_3");         // 0066
+        this.AddSwitch("traveller_village");     // 0067
+        this.AddSwitch("kitty_fight");           // 0068
+        this.AddSwitch("kitty_cat");             // 0069
+        this.AddSwitch("kitty_bye");             // 0070
+        this.AddSwitch("zera_manor");            // 0071
+        this.AddSwitch("dragon_noticed");        // 0072
+        this.AddSwitch("dragon_forest");         // 0073
+        this.AddSwitch("dragon_deeper");         // 0074
+        this.AddSwitch("dragon_transformed");    // 0075
+        this.AddSwitch("dragon_done");           // 0076
+        this.AddSwitch("dragon_talked");         // 0077
+        this.AddSwitch("zera_drink");            // 0078
+        this.AddSwitch("drink");                 // 0079
+        this.AddSwitch("heroes_set");            // 0080
+
+        this.AddSwitch("anotherland");           // 0081
+        this.AddSwitch("adventure_start");       // 0082
+        this.AddSwitch("heroes");                // 0083
+        this.AddSwitch("claire_joins");          // 0084
+        this.AddSwitch("claire_here");           // 0085
+        this.AddSwitch("heroes_betrayel");       // 0086
+        this.AddSwitch("heroes_fight");          // 0087
+        this.AddSwitch("save");                  // 0088
+        this.AddSwitch("adventure_nohotspring"); // 0089
+        this.AddSwitch("adventure_armored");     // 0090
+        this.AddSwitch("heroes_reunite");        // 0091
+        this.AddSwitch("adventure_dizzy");       // 0092
+        this.AddSwitch("adventure_creeps");      // 0093
+        this.AddSwitch("adventure_done");        // 0094
+        this.AddSwitch("heroes_rogue");          // 0095
+        this.AddSwitch("este_warp");             // 0096
+        this.AddSwitch("journal_a");             // 0097
+        this.AddSwitch("journal_b");             // 0098
+        this.AddSwitch("leftroom");              // 0099
+        this.AddSwitch("journal_pages_1");       // 0100
+
+        this.AddSwitch("journal_pages_2");       // 0101
+        this.AddSwitch("journal_pages_3");       // 0102
+        this.AddSwitch("journal_done");          // 0103
+        this.AddSwitch("claire_concern");        // 0104
+        this.AddSwitch("bird_form");             // 0105
+        this.AddSwitch("tem_speach");            // 0106
+        this.AddSwitch("tem_gone");              // 0107
+        this.AddSwitch("woof_venture");          // 0108
+        this.AddSwitch("soldier_overheard");     // 0109
+        this.AddSwitch("librarian");             // 0110
+        this.AddSwitch("blacksmith");            // 0111
+        this.AddSwitch("captain");               // 0112
+        this.AddSwitch("soldier_annoying");      // 0113
+        this.AddSwitch("villager_1");            // 0114
+        this.AddSwitch("villager_2");            // 0115
+        this.AddSwitch("villager_3");            // 0116
+        this.AddSwitch("villager_4");            // 0117
+        this.AddSwitch("soldier_talk_1");        // 0118
+        this.AddSwitch("sailor_1");              // 0119
+        this.AddSwitch("sailor_2");              // 0120
+
+        this.AddSwitch("sailor_3");              // 0121
+        this.AddSwitch("sailor_4");              // 0122
+        this.AddSwitch("soldier_talk_10");       // 0123
+        this.AddSwitch("townsperson_1");         // 0124
+        this.AddSwitch("townsperson_2");         // 0125
+        this.AddSwitch("townsperson_3");         // 0126
+        this.AddSwitch("townsperson_4");         // 0127
+        this.AddSwitch("townsperson_5");         // 0128
+        this.AddSwitch("townsperson_6");         // 0129
+        this.AddSwitch("soldier_talk_11");       // 0130
+        this.AddSwitch("soldier_talk_12");       // 0131
+        this.AddSwitch("guard_1");               // 0132
+        this.AddSwitch("maid_1");                // 0133
+        this.AddSwitch("guard_2");               // 0134
+        this.AddSwitch("highknight");            // 0135
+        this.AddSwitch("sacredknight");          // 0136
+        this.AddSwitch("guard_3");               // 0137
+        this.AddSwitch("guard_4");               // 0138
+        this.AddSwitch("guard_5");               // 0139
+        this.AddSwitch("guard_6");               // 0140
+
+        this.AddSwitch("guard_7");               // 0141
+        this.AddSwitch("butler_1");              // 0142
+        this.AddSwitch("maid_2");                // 0143
+        this.AddSwitch("chef");                  // 0144
+        this.AddSwitch("butler_2");              // 0145
+        this.AddSwitch("soldier_reluctance");    // 0146
+        this.AddSwitch("soldier_talk_20");       // 0147
+        this.AddSwitch("soldier_talk_21");       // 0148
+        this.AddSwitch("soldier_talk_22");       // 0149
+        this.AddSwitch("zera_crystal");          // 0150
+        this.AddSwitch("fbuttler_1");            // 0151
+        this.AddSwitch("fbuttler_2");            // 0152
+        this.AddSwitch("fmaid_3");               // 0153
+        this.AddSwitch("fbuttler_castle");       // 0154
+        this.AddSwitch("fbuttler_kitchen");      // 0155
+        this.AddSwitch("fbuttler_4");            // 0156
+        this.AddSwitch("fmaid_4");               // 0157
+        this.AddSwitch("fbuttler_5");            // 0158
+        this.AddSwitch("frog");                  // 0159
+        this.AddSwitch("forestsoldier_1");       // 0160
+
+        this.AddSwitch("forestsoldier_2");       // 0161
+        this.AddSwitch("zera_bonus");            // 0162
+        this.AddSwitch("claire_journal");        // 0163
+        this.AddSwitch("chest");                 // 0164
+        this.AddSwitch("butterfly");             // 0165
+        this.AddSwitch("aimottle_nigerundayo");  // 0166
+
+        // #endregion
+
+
+        // #region ----------------------------------------- VARIABLES
+
+        this.AddVariable("harp");                // 0001
+        this.AddVariable("traveller_lost");      // 0002
+        this.AddVariable("zera_manor");          // 0003
+        this.AddVariable("illusts");             // 0004
+        this.AddVariable("hors");                // 0005
+        this.AddVariable("carriage_addiction");  // 0006
+        this.AddVariable("claire_go");           // 0007
+        this.AddVariable("zera_athouse");        // 0008
+        this.AddVariable("zera_talkcount");      // 0009
+        this.AddVariable("letters_delivered");   // 0010
+        this.AddVariable("hellbed");             // 0011
+        this.AddVariable("her");                 // 0012
+        this.AddVariable("tem_jump");            // 0013
+
+        // #endregion
+
+
+        // #region ----------------------------------------- ORIGINALLY SELF SWITCHES
+
+        this.AddSwitch("mole");                  // 0167
+        this.AddSwitch("shackghost");            // 0168
+
+        this.AddVariable("fih");                 // 0014
+
+        // #endregion
+    }
+
+    static async Run (id)
+    {
+        const handledInput = await this.#RunEvent(id);
         await this.#ProcessCommonEvents();
+        return handledInput;
     }
 
     static async TransferEvent (from, to, event)
@@ -6899,7 +7995,11 @@ class EventSystem
                 }
                 break;
             case "5_4":
-                if (event === 1 && this.GetVariable("illusts") === 28 && this.GetVariable("zera_talkcount") === 0) Player.instance.TP(new Vector2(-4, -20));
+                if (event === 1 && this.GetVariable("illusts") === 28 && this.GetVariable("zera_talkcount") === 0)
+                {
+                    AudioManager.instance.FadeOutBGM(1);
+                    Player.instance.TP(new Vector2(-4, -20));
+                }
                 break;
             case "21_4":
                 if (event === 1 && this.GetVariable("illusts") === 28 && this.GetVariable("zera_talkcount") === 0) Player.instance.TP(Vector2.Add(Player.instance.gridPos, new Vector2(0, -3)));
@@ -6921,13 +8021,13 @@ class EventSystem
                 {
                     AudioManager.instance.FadeOutBGM(5);
                     AudioManager.instance.PlaySE("door_5", 0.6, 1.2);
+
+                    this.SetSwitch("touchedgrass", true);
                 }
                 else if (event === 1)
                 {
                     Player.instance.LookAt(Vector2.down);
                     AudioManager.instance.PlayBGM("forest", 0.2);
-
-                    this.SetSwitch("touchedgrass", true);
                 }
                 break;
 
@@ -6939,10 +8039,17 @@ class EventSystem
                 break;
 
             case "42_43":
-            case "43_42":
             case "42_44":
             case "44_42":
                 if (event === 0) AudioManager.instance.PlaySE("door_5", 0.6, 1.2);
+                break;
+            
+            case "43_42":
+                if (event === 0)
+                {
+                    AudioManager.instance.PlaySE("door_5", 0.6, 1.2);
+                    this.SetSwitch("leftroom", true);
+                }
                 break;
 
             case "7_8":

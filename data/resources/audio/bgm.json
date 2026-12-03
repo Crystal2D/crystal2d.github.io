@@ -82,5 +82,12 @@
         "args": {
             "src": "bgm/nightmare.ogg"
         }
+    },
+    {
+        "path": "audio/bgm/zera",
+        "type": "AudioClip",
+        "args": {
+            "src": "bgm/zera.ogg"
+        }
     }
 ]

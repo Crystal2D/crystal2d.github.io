@@ -50,7 +50,25 @@
                                 "pos": {
                                     "x": -3,
                                     "y": 1
-                                }
+                                },
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
                             },
                             {
                                 "scene": 42,
@@ -65,10 +83,325 @@
                                 "pos": {
                                     "x": -2,
                                     "y": 1
-                                }
+                                },
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
                             }
                         ],
-                        "interactables": []
+                        "interactables": [
+                            {
+                                "pos": {
+                                    "x": -2,
+                                    "y": 2
+                                },
+                                "event": "yokihouse_yokiroom_window",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": -1,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_yokiroom_apples",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 0,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_yokiroom_sched",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 1,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_yokiroom_trash",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 3,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_yokiroom_cabinet",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 4,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_yokiroom_cabinet",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": -5,
+                                    "y": -2
+                                },
+                                "event": "yokihouse_yokiroom_lamp",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": -4,
+                                    "y": -2
+                                },
+                                "event": "yokihouse_yokiroom_lamp",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": -4,
+                                    "y": -3
+                                },
+                                "event": "yokihouse_yokiroom_lamp",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 3,
+                                    "y": -2
+                                },
+                                "event": "yokihouse_yokiroom_save",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 3,
+                                    "y": -3
+                                },
+                                "event": "yokihouse_yokiroom_save",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": -5,
+                                    "y": 0
+                                },
+                                "event": "yokihouse_yokiroom_bed"
+                            },
+                            {
+                                "pos": {
+                                    "x": -4,
+                                    "y": 0
+                                },
+                                "event": "yokihouse_yokiroom_bed"
+                            },
+                            {
+                                "pos": {
+                                    "x": -3,
+                                    "y": 0
+                                },
+                                "event": "yokihouse_yokiroom_bed"
+                            }
+                        ]
                     }
                 }
             ]
@@ -2025,6 +2358,9 @@
                         ],
                         "sortingLayer": 2
                     }
+                },
+                {
+                    "type": "TilemapCollider"
                 }
             ]
         },

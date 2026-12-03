@@ -128,5 +128,29 @@
         "args": {
             "src": "entities/corpse.png"
         }
+    },
+    {
+        "path": "sprites/entities/sheet",
+        "type": "Texture",
+        "args": {
+            "src": "entities/sheet.png",
+            "sprites": [
+                {
+                    "name": "a",
+                    "rect": {
+                        "x": 8,
+                        "width": 8,
+                        "height": 8
+                    }
+                },
+                {
+                    "name": "b",
+                    "rect": {
+                        "width": 8,
+                        "height": 8
+                    }
+                }
+            ]
+        }
     }
 ]

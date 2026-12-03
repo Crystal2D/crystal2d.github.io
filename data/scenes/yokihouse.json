@@ -30,7 +30,14 @@
             "spritelibs/chars/claire"
         ],
         "sprites/faces/claire",
-        "audio/se/door_5"
+        "audio/se/door_5",
+        "sprites/illusts/zera_talk2_1",
+        "sprites/illusts/zera_talk2_2",
+        "sprites/illusts/zera_talk2_3",
+        "sprites/illusts/zera_talk2_4",
+        "sprites/illusts/zera_talk2_5",
+        "audio/bgm/zera",
+        "sprites/illusts/blank2"
     ],
     "gameObjects": [
         {
@@ -198,7 +205,25 @@
                                 "pos": {
                                     "x": -5,
                                     "y": 2
-                                }
+                                },
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "not": true,
+                                        "equal": true,
+                                        "threshold": 28,
+                                        "or": [
+                                            {
+                                                "type": 1,
+                                                "name": "zera_talkcount",
+                                                "not": true,
+                                                "equal": true,
+                                                "threshold": 0
+                                            }
+                                        ]
+                                    }
+                                ]
                             }
                         ],
                         "interactables": [
@@ -560,6 +585,27 @@
                                                 "threshold": 0
                                             }
                                         ]
+                                    }
+                                ]
+                            },
+                            {
+                                "pos": {
+                                    "x": 2,
+                                    "y": -2
+                                },
+                                "event": "yolkhouse_zera_interrupt",
+                                "conditions": [
+                                    {
+                                        "type": 1,
+                                        "name": "illusts",
+                                        "equal": true,
+                                        "threshold": 28
+                                    },
+                                    {
+                                        "type": 1,
+                                        "name": "zera_talkcount",
+                                        "equal": true,
+                                        "threshold": 0
                                     }
                                 ]
                             }

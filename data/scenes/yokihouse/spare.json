@@ -60,7 +60,64 @@
                                 }
                             }
                         ],
-                        "interactables": []
+                        "interactables": [
+                            {
+                                "pos": {
+                                    "x": -4,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_spare_broom"
+                            },
+                            {
+                                "pos": {
+                                    "x": -3,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_spare_cabinet"
+                            },
+                            {
+                                "pos": {
+                                    "x": -2,
+                                    "y": 1
+                                },
+                                "event": "yokihouse_spare_cabinet"
+                            },
+                            {
+                                "pos": {
+                                    "x": 0,
+                                    "y": 2
+                                },
+                                "event": "yokihouse_spare_photo"
+                            },
+                            {
+                                "pos": {
+                                    "x": 1,
+                                    "y": 0
+                                },
+                                "event": "yokihouse_spare_bed"
+                            },
+                            {
+                                "pos": {
+                                    "x": 2,
+                                    "y": 0
+                                },
+                                "event": "yokihouse_spare_bed"
+                            },
+                            {
+                                "pos": {
+                                    "x": 3,
+                                    "y": 0
+                                },
+                                "event": "yokihouse_spare_bed"
+                            },
+                            {
+                                "pos": {
+                                    "x": -4,
+                                    "y": -1
+                                },
+                                "event": "yokihouse_spare_journal"
+                            }
+                        ]
                     }
                 }
             ]
@@ -1918,6 +1975,9 @@
                         ],
                         "sortingLayer": 2
                     }
+                },
+                {
+                    "type": "TilemapCollider"
                 }
             ]
         }
