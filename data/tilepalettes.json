@@ -3226,6 +3226,184 @@
         ]
     },
     {
+        "name": "Interior - Aimottle's Room",
+        "textures": [
+            {
+                "src": "sprites/tilesets/aimottleroom",
+                "sprites": [
+                    {
+                        "name": "aimottleroom (0)",
+                        "id": 0
+                    },
+                    {
+                        "name": "aimottleroom (1)",
+                        "id": 1
+                    },
+                    {
+                        "name": "aimottleroom (2)",
+                        "id": 2
+                    },
+                    {
+                        "name": "aimottleroom (3)",
+                        "id": 3
+                    },
+                    {
+                        "name": "aimottleroom (4)",
+                        "id": 4
+                    },
+                    {
+                        "name": "lamp-topleft",
+                        "id": 5
+                    },
+                    {
+                        "name": "lamp-topright",
+                        "id": 6
+                    },
+                    {
+                        "name": "aimottleroom (5)",
+                        "id": 7
+                    },
+                    {
+                        "name": "aimottleroom (6)",
+                        "id": 8
+                    },
+                    {
+                        "name": "aimottleroom (7)",
+                        "id": 9
+                    },
+                    {
+                        "name": "aimottleroom (8)",
+                        "id": 10
+                    },
+                    {
+                        "name": "aimottleroom (9)",
+                        "id": 11
+                    },
+                    {
+                        "name": "lamp-bottomleft",
+                        "id": 12
+                    },
+                    {
+                        "name": "lamp-bottomright",
+                        "id": 13
+                    },
+                    {
+                        "name": "aimottleroom (10)",
+                        "id": 14
+                    },
+                    {
+                        "name": "aimottleroom (11)",
+                        "id": 15
+                    },
+                    {
+                        "name": "aimottleroom (12)",
+                        "id": 16
+                    },
+                    {
+                        "name": "aimottleroom (13)",
+                        "id": 17
+                    },
+                    {
+                        "name": "ladder-topleft",
+                        "id": 18
+                    },
+                    {
+                        "name": "ladder-topright",
+                        "id": 19
+                    },
+                    {
+                        "name": "pic-top",
+                        "id": 20
+                    },
+                    {
+                        "name": "pic",
+                        "id": 21
+                    },
+                    {
+                        "name": "bed-topleft",
+                        "id": 22
+                    },
+                    {
+                        "name": "bed-topright",
+                        "id": 23
+                    },
+                    {
+                        "name": "ladder-left",
+                        "id": 24
+                    },
+                    {
+                        "name": "ladder-right",
+                        "id": 25
+                    },
+                    {
+                        "name": "pic-bottom",
+                        "id": 26
+                    },
+                    {
+                        "name": "parts",
+                        "id": 27
+                    },
+                    {
+                        "name": "bed-left",
+                        "id": 28
+                    },
+                    {
+                        "name": "bed-right",
+                        "id": 29
+                    },
+                    {
+                        "name": "ladder-bottomleft",
+                        "id": 30
+                    },
+                    {
+                        "name": "ladder-bottomright",
+                        "id": 31
+                    },
+                    {
+                        "name": "landscape-left",
+                        "id": 32
+                    },
+                    {
+                        "name": "landscape-right",
+                        "id": 33
+                    },
+                    {
+                        "name": "bed-bottomleft",
+                        "id": 34
+                    },
+                    {
+                        "name": "bed-bottomright",
+                        "id": 35
+                    },
+                    {
+                        "name": "carpet-left",
+                        "id": 36
+                    },
+                    {
+                        "name": "carpet-right",
+                        "id": 37
+                    },
+                    {
+                        "name": "workbench-topleft",
+                        "id": 38
+                    },
+                    {
+                        "name": "workbench-topright",
+                        "id": 39
+                    },
+                    {
+                        "name": "workbench-bottomleft",
+                        "id": 40
+                    },
+                    {
+                        "name": "workbench-bottomright",
+                        "id": 41
+                    }
+                ]
+            }
+        ]
+    },
+    {
         "name": "Interior - Walls",
         "textures": [
             {
@@ -3358,6 +3536,184 @@
                     {
                         "name": "a (17)",
                         "id": 31
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "Interior - Woof Cave",
+        "textures": [
+            {
+                "src": "sprites/tilesets/woofcave",
+                "sprites": [
+                    {
+                        "name": "skull",
+                        "id": 0
+                    },
+                    {
+                        "name": "woofcave (0)",
+                        "id": 1
+                    },
+                    {
+                        "name": "woofcave (1)",
+                        "id": 2
+                    },
+                    {
+                        "name": "woofcave (2)",
+                        "id": 3
+                    },
+                    {
+                        "name": "woofcave (3)",
+                        "id": 4
+                    },
+                    {
+                        "name": "woofcave (4)",
+                        "id": 5
+                    },
+                    {
+                        "name": "bone-a",
+                        "id": 6
+                    },
+                    {
+                        "name": "woofcave (5)",
+                        "id": 7
+                    },
+                    {
+                        "name": "woofcave (6)",
+                        "id": 8
+                    },
+                    {
+                        "name": "spearhead",
+                        "id": 9
+                    },
+                    {
+                        "name": "spearbody",
+                        "id": 10
+                    },
+                    {
+                        "name": "speartail",
+                        "id": 11
+                    },
+                    {
+                        "name": "woofcave (7)",
+                        "id": 12
+                    },
+                    {
+                        "name": "woofcave (8)",
+                        "id": 13
+                    },
+                    {
+                        "name": "woofcave (9)",
+                        "id": 14
+                    },
+                    {
+                        "name": "rock",
+                        "id": 15
+                    },
+                    {
+                        "name": "woofcave (10)",
+                        "id": 16
+                    },
+                    {
+                        "name": "woofcave (11)",
+                        "id": 17
+                    },
+                    {
+                        "name": "woofcave (12)",
+                        "id": 18
+                    },
+                    {
+                        "name": "bone-b",
+                        "id": 19
+                    },
+                    {
+                        "name": "woofcave (13)",
+                        "id": 20
+                    },
+                    {
+                        "name": "woofcave (14)",
+                        "id": 21
+                    },
+                    {
+                        "name": "pebble",
+                        "id": 22
+                    },
+                    {
+                        "name": "woofcave (15)",
+                        "id": 23
+                    },
+                    {
+                        "name": "woofcave (16)",
+                        "id": 24
+                    },
+                    {
+                        "name": "woofcave (17)",
+                        "id": 25
+                    },
+                    {
+                        "name": "bone-c",
+                        "id": 26
+                    },
+                    {
+                        "name": "woofcave (18)",
+                        "id": 27
+                    },
+                    {
+                        "name": "woofcave (19)",
+                        "id": 28
+                    },
+                    {
+                        "name": "woofcave (20)",
+                        "id": 29
+                    },
+                    {
+                        "name": "woofcave (21)",
+                        "id": 30
+                    },
+                    {
+                        "name": "glasses-topleft",
+                        "id": 31
+                    },
+                    {
+                        "name": "glasses-topright",
+                        "id": 32
+                    },
+                    {
+                        "name": "woofcave (22)",
+                        "id": 33
+                    },
+                    {
+                        "name": "woofcave (23)",
+                        "id": 34
+                    },
+                    {
+                        "name": "woofcave (24)",
+                        "id": 35
+                    },
+                    {
+                        "name": "woofcave (25)",
+                        "id": 36
+                    },
+                    {
+                        "name": "glasses-bottomleft",
+                        "id": 37
+                    },
+                    {
+                        "name": "glasses-bottomright",
+                        "id": 38
+                    },
+                    {
+                        "name": "woofcave (26)",
+                        "id": 39
+                    },
+                    {
+                        "name": "woofcave (27)",
+                        "id": 40
+                    },
+                    {
+                        "name": "woofcave (28)",
+                        "id": 41
                     }
                 ]
             }

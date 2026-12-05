@@ -657,6 +657,76 @@
 "forestbarrier_sbutterfly": "I feel.\\.\\..\\.\\.. Pleasant...",
 "forestbarrier_dragon": "?\\.\\.\nHow'd they get this deep\ninto the forest..?",
 
+"forest_barrier_aimottleroom_photo": [
+    "A photo of me, Claire and\nAimottle.",
+    ".\\..\\.But there's scribbles\ndrawn over Claire's face."
+],
+"forest_barrier_aimottleroom_bed": [
+    "Aimottle's bed.",
+    "The bed is hard as a rock...\\.\\.\nAlso there's a charging\ncable attached to it."
+],
+"forest_barrier_aimottleroom_lamp": [
+    "The lamp is on.",
+    "I guess even though it's\nsunny out,\\.\\. there's no\nwindows down here..."
+],
+"forest_barrier_aimottleroom_veggie": "Aren't these vegetables from\nmy garden..?",
+"forest_barrier_aimottleroom_manual": "Seems to be a manual for\nvarious machinery...\\.\\.\nDid she write this herself?",
+"forest_barrier_aimottleroom_boxes": [
+    "Boxes of what looks like\nspare parts.",
+    "I guess her mechanical\narm needs lots of \nmaintenance."
+],
+"forest_barrier_aimottleroom_aimottle_1": [
+    "\\SE[4]Oh! Yoki!!!",
+    "You came to visit me!!!\nWhat a surprise!!",
+    "Hello Hello!",
+    "\\SE[1]Aimottle... Hello.",
+    "I see you're in the middle\nof repairs right now.",
+    "\\SE[4]Yea!\nI've been at it all day!",
+    "\\SE[1]Did you damage your arm?\nWhat happened?",
+    "\\SE[4]I got into a fight with a \nBEAST-Type earlier...",
+    "I'm not really sure what I \ndid to upset her.",
+    "I don't think I did anything\nunusual... I was just minding \nmy own business.",
+    "Next thing I knew...\nShe charged right at me and\ntore through my arm.",
+    "My mechanical arm got\ndamaged a bit but...",
+    "It's nothing the best\nmechanic in the whole\nkingdom can't fix!",
+    "\\SE[1]It's a shame Claire's potions \ndon't work on you...",
+    "Otherwise, I'd go and grab \none for you.",
+    "\\SE[4]Ugh!\\.\\. Even if they did work \non me, there's no way I'd \ntake it!",
+    "Knowing her, she'd throw in\npoison just to spite me!",
+    "\\SE[1]I don't think she'd go that \nfar...",
+    "(Well... Maybe she would.)",
+    "\\SE[4]I bet she would! I bet it \nwas her that agitated the \nBEAST-type to attack me!",
+    "Next time I see her, I'll \ngive her a piece of my mind!",
+    "\\SE[1]I really don't think she \nupset the BEAST-Type...",
+    "If anyone agitated the \nBEAST-type, don't you think \nit'd be Zera?",
+    "\\SE[4]Oh.\\.\\..\\.\\. I guess so...",
+    "I guess I've been seeing\nhim around more lately...\nHuh...",
+    "\\SE[1]Maybe you should give him \na piece of your mind instead.",
+    "\\SE[4]No way.",
+    "Zera's really scary.. ",
+    "\\SE[1]Tell me about it...",
+    "(..What happened to all that\nenergy from earlier?)"
+],
+"forest_barrier_aimottleroom_aimottle_2": [
+    "\\SE[4]Do you really think Zera\nwould've agitated that\nBEAST-Type?",
+    "\\SE[1]If it was anyone, it'd be him, \nright?",
+    "\\SE[4]Maybe.\\.\\..\\.\\..\nBut why would he do that?",
+    "He only ever focuses on \nyou...",
+    "\\SE[1]I guess you're right.",
+    "\\SE[4]So if it wasn't Zera.\\.\\..\\.\\.!\nIt was definitely Claire!!",
+    "\\SE[1]You're just looking for a \nreason to blame Claire, huh.",
+    "(I wonder if it really was\nZera..?)",
+    "(BEAST-Types have been \nunusually active lately...)"
+],
+"forest_barrier_aimottleroom_aimottle_3": [
+    "\\SE[4]Last time we had a run-in \nwith a BEAST-Type,",
+    "Claire said \"This is so \nannoying, you can handle\nthis, right?\"",
+    "And without waiting for me\nto answer, she just flew \noff!",
+    "She left me to fend off the\nBEAST-Type all by myself!!",
+    "I barely made it out of that \nscrap alive! \nShe's the worst!!!",
+    "\\SE[1]Now THAT does sound like \nher..."
+],
+
 "forest_barrier_edge": "----------------------------------------------------------------------",
 "forestbarrieredge_raccoon1": "..?",
 "forestbarrieredge_raccoon3": "..!",
