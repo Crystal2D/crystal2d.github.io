@@ -849,6 +849,47 @@
     "She won't get away from me\nthat easily!!!"
 ],
 
+"cliffs_largecave_bat": "\\SE[4]screech!\\SE[1]",
+"cliffs_largecave_bonus_bat": [
+    "\\SE[4]Tasty bat!",
+    "\\SE[2]screech!\\SE[4]"
+],
+
+"cliffs_lonelycave_spear": [
+    "One of her spears.",
+    "Where does she even get\nthese..?"
+],
+"cliffs_lonelycave_bones": [
+    "There's no meat left on\nthese bones.",
+    "Seems like she even\nchewed through the bones..."
+],
+"cliffs_lonelycave_bed": [
+    "A haystack.",
+    "I guess this is where the\nWolf-girl sleeps...",
+    "Seems comfy enough...\\.\\.\nFor a wolf."
+],
+"cliffs_lonelycave_glasses": [
+    "Are these that Wolf-girl's\nglasses..?",
+    "Why doesn't she wear them..?\\.\\.\nShe always runs into trees \nand walls."
+],
+"cliffs_lonelycave_snek": [
+    ".\\.\\..\\.\\..",
+    "Looks like he's eaten\nrecently.",
+    "...",
+    "Of all of the BEAST-Types \nI've seen...",
+    "This serpent is the most \ndocile and friendly.",
+    "He's the opposite of the \nother BEAST-Type he lives \nwith in this cave."
+],
+"cliffs_lonelycave_snek_seen": "Looks like he's eaten\nrecently.",
+"cliffs_lonelycave_bonus_spear": "\\SE[4]Trusty spear!",
+"cliffs_lonelycave_bonus_bones": "\\SE[4]Tasty bones!",
+"cliffs_lonelycave_bonus_bed": "\\SE[4]Comfy bed!",
+"cliffs_lonelycave_bonus_glasses": [
+    "\\SE[4]My glasses!\\.\\.\nI don't need it anymore.",
+    "\\SE[4]My nose is my sight!"
+],
+"cliffs_lonelycave_bonus_snek": "\\SE[4]Friend!",
+
 "forest_tree": "----------------------------------------------------------------------",
 "foresttree_tree": [
     "..?",
