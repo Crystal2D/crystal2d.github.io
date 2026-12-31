@@ -5,7 +5,14 @@
         "sprites/collider",
         "sprites/tilesets/aimottleroom",
         "sprites/tilesets/ext_common",
-        "sprites/tilesets/floorboards"
+        "sprites/tilesets/floorboards",
+        [
+            "sprites/chars/aimottle",
+            "spritelibs/chars/aimottle"
+        ],
+        "sprites/faces/aimottle",
+        "audio/se/door_5",
+        "audio/bgm/aimottle"
     ],
     "gameObjects": [
         {
@@ -14,6 +21,9 @@
             "components": [
                 {
                     "type": "Camera"
+                },
+                {
+                    "type": "Viewport"
                 }
             ]
         },
@@ -29,6 +39,19 @@
             "components": [
                 {
                     "type": "Grid"
+                },
+                {
+                    "type": "MapGrid",
+                    "args": {
+                        "min": {
+                            "x": -5,
+                            "y": -3
+                        },
+                        "max": {
+                            "x": 3,
+                            "y": 4
+                        }
+                    }
                 }
             ]
         },
@@ -1495,24 +1518,6 @@
                                         ]
                                     },
                                     {
-                                        "id": 19,
-                                        "coords": [
-                                            {
-                                                "x": 0,
-                                                "y": 5
-                                            }
-                                        ]
-                                    },
-                                    {
-                                        "id": 18,
-                                        "coords": [
-                                            {
-                                                "x": -1,
-                                                "y": 5
-                                            }
-                                        ]
-                                    },
-                                    {
                                         "id": 33,
                                         "coords": [
                                             {
@@ -1655,6 +1660,24 @@
                                                 "y": -3
                                             }
                                         ]
+                                    },
+                                    {
+                                        "id": 19,
+                                        "coords": [
+                                            {
+                                                "x": 0,
+                                                "y": 5
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "id": 18,
+                                        "coords": [
+                                            {
+                                                "x": -1,
+                                                "y": 5
+                                            }
+                                        ]
                                     }
                                 ]
                             },
@@ -1766,6 +1789,12 @@
                         ],
                         "sortingLayer": 2
                     }
+                },
+                {
+                    "type": "TilemapCollider",
+                    "args": {
+                        "type": 1
+                    }
                 }
             ]
         },
@@ -1825,14 +1854,6 @@
                                                 "y": 4
                                             },
                                             {
-                                                "x": 0,
-                                                "y": 5
-                                            },
-                                            {
-                                                "x": -1,
-                                                "y": 5
-                                            },
-                                            {
                                                 "x": -2,
                                                 "y": 4
                                             },
@@ -1878,6 +1899,214 @@
                             }
                         ],
                         "sortingLayer": 2
+                    }
+                },
+                {
+                    "type": "TilemapCollider"
+                }
+            ]
+        },
+        {
+            "name": "mapconfig",
+            "id": 6,
+            "components": [
+                {
+                    "type": "MapConfig",
+                    "args": {
+                        "transfers": [
+                            {
+                                "scene": 5,
+                                "min": {
+                                    "x": -1,
+                                    "y": 4
+                                },
+                                "max": {
+                                    "x": -1,
+                                    "y": 4
+                                },
+                                "pos": {
+                                    "x": -5,
+                                    "y": 2
+                                }
+                            },
+                            {
+                                "scene": 5,
+                                "min": {
+                                    "x": 0,
+                                    "y": 4
+                                },
+                                "max": {
+                                    "x": 0,
+                                    "y": 4
+                                },
+                                "pos": {
+                                    "x": -5,
+                                    "y": 1
+                                }
+                            }
+                        ],
+                        "interactables": [
+                            {
+                                "pos": {
+                                    "x": -3,
+                                    "y": 3
+                                },
+                                "event": "forest_barrier_aimottleroom_photo"
+                            },
+                            {
+                                "pos": {
+                                    "x": -4,
+                                    "y": 2
+                                },
+                                "event": "forest_barrier_aimottleroom_bed"
+                            },
+                            {
+                                "pos": {
+                                    "x": -4,
+                                    "y": 1
+                                },
+                                "event": "forest_barrier_aimottleroom_bed"
+                            },
+                            {
+                                "pos": {
+                                    "x": -4,
+                                    "y": 0
+                                },
+                                "event": "forest_barrier_aimottleroom_bed"
+                            },
+                            {
+                                "pos": {
+                                    "x": 2,
+                                    "y": 2
+                                },
+                                "event": "forest_barrier_aimottleroom_lamp"
+                            },
+                            {
+                                "pos": {
+                                    "x": 2,
+                                    "y": 1
+                                },
+                                "event": "forest_barrier_aimottleroom_lamp"
+                            },
+                            {
+                                "pos": {
+                                    "x": 3,
+                                    "y": 1
+                                },
+                                "event": "forest_barrier_aimottleroom_lamp"
+                            },
+                            {
+                                "pos": {
+                                    "x": 0,
+                                    "y": -1
+                                },
+                                "event": "forest_barrier_aimottleroom_veggie"
+                            },
+                            {
+                                "pos": {
+                                    "x": -1,
+                                    "y": -3
+                                },
+                                "event": "forest_barrier_aimottleroom_veggie"
+                            },
+                            {
+                                "pos": {
+                                    "x": -5,
+                                    "y": -2
+                                },
+                                "event": "forest_barrier_aimottleroom_manual"
+                            },
+                            {
+                                "pos": {
+                                    "x": -4,
+                                    "y": -2
+                                },
+                                "event": "forest_barrier_aimottleroom_manual"
+                            },
+                            {
+                                "pos": {
+                                    "x": -4,
+                                    "y": -3
+                                },
+                                "event": "forest_barrier_aimottleroom_manual"
+                            },
+                            {
+                                "pos": {
+                                    "x": 3,
+                                    "y": -1
+                                },
+                                "event": "forest_barrier_aimottleroom_boxes"
+                            },
+                            {
+                                "pos": {
+                                    "x": 2,
+                                    "y": -2
+                                },
+                                "event": "forest_barrier_aimottleroom_boxes"
+                            },
+                            {
+                                "pos": {
+                                    "x": 1,
+                                    "y": -3
+                                },
+                                "event": "forest_barrier_aimottleroom_boxes"
+                            },
+                            {
+                                "pos": {
+                                    "x": -3,
+                                    "y": -2
+                                },
+                                "event": "forest_barrier_aimottleroom_aimottle"
+                            },
+                            {
+                                "pos": {
+                                    "x": -1,
+                                    "y": -2
+                                },
+                                "event": "forest_barrier_aimottleroom_aimottle"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "char_aimottle",
+            "id": 7,
+            "transform": {
+                "position": {
+                    "x": -0.75,
+                    "y": -0.75
+                }
+            },
+            "components": [
+                {
+                    "type": "SpriteRenderer",
+                    "args": {
+                        "sprite": {
+                            "texture": "sprites/chars/aimottle",
+                            "name": "down-a"
+                        },
+                        "sortingLayer": 1
+                    }
+                },
+                {
+                    "type": "SpriteLibrary",
+                    "args": {
+                        "asset": "spritelibs/chars/aimottle"
+                    }
+                },
+                {
+                    "type": "SpriteResolver",
+                    "args": {
+                        "category": "down",
+                        "label": "0"
+                    }
+                },
+                {
+                    "type": "RPGMovement",
+                    "args": {
+                        "event": "forest_barrier_aimottleroom_aimottle"
                     }
                 }
             ]

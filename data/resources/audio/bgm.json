@@ -89,5 +89,12 @@
         "args": {
             "src": "bgm/zera.ogg"
         }
+    },
+    {
+        "path": "audio/bgm/aimottle",
+        "type": "AudioClip",
+        "args": {
+            "src": "bgm/aimottle.ogg"
+        }
     }
 ]

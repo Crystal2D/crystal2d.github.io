@@ -8052,6 +8052,31 @@ class EventSystem
                 }
                 break;
 
+            case "5_47":
+                if (event === 0)
+                {
+                    AudioManager.instance.FadeOutBGM(5);
+                    AudioManager.instance.PlaySE("door_5", 0.6, 1.2);
+                }
+                else if (event === 1)
+                {
+                    Player.instance.LookAt(Vector2.down);
+                    AudioManager.instance.PlayBGM("aimottle", 0.2);
+                }
+                break;
+            case "47_5":
+                if (event === 0)
+                {
+                    AudioManager.instance.FadeOutBGM(5);
+                    AudioManager.instance.PlaySE("door_5", 0.6, 1.2);
+                }
+                else if (event === 1)
+                {
+                    Player.instance.LookAt(Vector2.left);
+                    AudioManager.instance.PlayBGM("forest", 0.2);
+                }
+                break;
+
             case "7_8":
                 if (event === 1 && this.GetSwitch("bird_form")) Player.instance.TP(new Vector2(-6, 7));
                 break;

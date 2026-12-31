@@ -76,7 +76,8 @@
         "yokihouse/yokiroom",
         "yokihouse/spare",
         "yokihouse/claireroom",
-        "opening"
+        "opening",
+        "forest_barrier/aimottleroom"
     ],
     "shaders" : [],
     "targetFrameRate" : -1,
