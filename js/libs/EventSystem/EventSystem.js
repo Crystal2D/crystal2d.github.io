@@ -2736,6 +2736,239 @@ class EventSystem
             } break;
             // #endregion
 
+            // #region ------------------------------------- forest_barrier_aimottleroom
+            case "forest_barrier_aimottleroom_photo":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.Close();
+                break;
+            case "forest_barrier_aimottleroom_bed":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.Close();
+                break;
+            case "forest_barrier_aimottleroom_lamp":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.Close();
+                break;
+            case "forest_barrier_aimottleroom_veggie":
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "forest_barrier_aimottleroom_manual":
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(id));
+                this.dialogueBox.Close();
+                break;
+            case "forest_barrier_aimottleroom_boxes":
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[0]);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(id)[1]);
+                this.dialogueBox.Close();
+                break;
+            case "forest_barrier_aimottleroom_aimottle":
+                RPGMovement.FindChar("aimottle").LookAtPlayer();
+
+                if (this.GetSwitch("aimottle_2"))
+                {
+                    this.dialogueBox.SetFace("aimottle", "angry");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_3`)[0]);
+                    this.dialogueBox.SetFace("aimottle", "angry");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_3`)[1]);
+                    this.dialogueBox.SetFace("aimottle", "angry");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_3`)[2]);
+                    this.dialogueBox.SetFace("aimottle", "angry");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_3`)[3]);
+                    this.dialogueBox.SetFace("aimottle", "angry");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_3`)[4]);
+                    this.dialogueBox.SetFace("yoki", "unsure");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_3`)[5]);
+                    this.dialogueBox.Close();
+                    return;
+                }
+                else if (this.GetSwitch("aimottle_1"))
+                {
+                    this.dialogueBox.SetFace("aimottle", "unsure");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_2`)[0]);
+                    this.dialogueBox.SetFace("yoki", "annoyed");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_2`)[1]);
+                    this.dialogueBox.SetFace("aimottle", "unsure");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_2`)[2]);
+                    this.dialogueBox.SetFace("aimottle", "unsure");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_2`)[3]);
+                    this.dialogueBox.SetFace("yoki", "unsure");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_2`)[4]);
+                    this.dialogueBox.SetFace("aimottle", "angry");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_2`)[5]);
+                    this.dialogueBox.SetFace("yoki", "unsure");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_2`)[6]);
+                    this.dialogueBox.SetFace("yoki", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_2`)[7]);
+                    this.dialogueBox.SetFace("yoki", "look");
+                    await this.dialogueBox.Type(LocaleManager.Find(`${id}_2`)[8]);
+                    this.dialogueBox.Close();
+
+                    this.SetSwitch("aimottle_2", true);
+
+                    return;
+                }
+
+                await this.TintAll(new Color(
+                    -40 / 255,
+                    -50 / 255,
+                    -50 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                await this.TintAll(new Color(
+                    -80 / 255,
+                    -100 / 255,
+                    -100 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                await this.TintAll(new Color(-1, -1, -1, 0));
+
+                await this.illustrator.Set(0, "aimottle_1", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 1);
+                await this.Timer(20);
+
+                this.dialogueBox.SetFace("aimottle", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[0]);
+                this.dialogueBox.SetFace("aimottle", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[1]);
+                this.dialogueBox.SetFace("aimottle", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[2]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[3]);
+
+                await this.illustrator.Set(1, "aimottle_2", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 1);
+                await this.Timer(20);
+                this.illustrator.Clear(0);
+
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[4]);
+                this.dialogueBox.SetFace("aimottle", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[5]);
+                this.dialogueBox.SetFace("yoki", "surprised");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[6]);
+                this.dialogueBox.SetFace("aimottle", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[7]);
+                this.dialogueBox.SetFace("aimottle", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[8]);
+                this.dialogueBox.SetFace("aimottle", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[9]);
+                this.dialogueBox.SetFace("aimottle", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[10]);
+                this.dialogueBox.SetFace("aimottle", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[11]);
+                this.dialogueBox.SetFace("aimottle", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[12]);
+
+                await this.illustrator.Set(0, "aimottle_3", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 1);
+                this.illustrator.Clear(1);
+
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[13]);
+                this.dialogueBox.SetFace("yoki", "neutral");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[14]);
+
+                await this.illustrator.Set(1, "aimottle_4", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(1, 1);
+                await this.Timer(20);
+                this.illustrator.Clear(0);
+
+                this.dialogueBox.SetFace("aimottle", "angry");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[15]);
+                this.dialogueBox.SetFace("aimottle", "angry");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[16]);
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[17]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[18]);
+                this.dialogueBox.SetFace("aimottle", "angry");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[19]);
+                this.dialogueBox.SetFace("aimottle", "angry");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[20]);
+                this.dialogueBox.SetFace("yoki", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[21]);
+                this.dialogueBox.SetFace("yoki", "look");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[22]);
+
+                await this.illustrator.Set(0, "aimottle_5", 50 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 1);
+                await this.Timer(20);
+                this.illustrator.Clear(1);
+
+                this.dialogueBox.SetFace("aimottle", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[23]);
+                this.dialogueBox.SetFace("aimottle", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[24]);
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[25]);
+                this.dialogueBox.SetFace("aimottle", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[26]);
+                this.dialogueBox.SetFace("aimottle", "unsure");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[27]);
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[28]);
+                this.dialogueBox.SetFace("yoki", "unsure smile");
+                await this.dialogueBox.Type(LocaleManager.Find(`${id}_1`)[29]);
+
+                await this.illustrator.Move(0, 100 / 255);
+                await this.Timer(8);
+                await this.illustrator.Move(0, 50 / 255);
+                await this.Timer(8);
+                this.illustrator.Clear(0);
+                await this.Timer(20);
+
+                await this.TintAll(new Color(
+                    -80 / 255,
+                    -100 / 255,
+                    -100 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                await this.TintAll(new Color(
+                    -40 / 255,
+                    -50 / 255,
+                    -50 / 255,
+                    0
+                ));
+                await this.Timer(8);
+                await this.TintAll(Color.clear);
+
+                this.SetSwitch("aimottle_1", true);
+                this.AddToVariable("illusts");
+                break;
+            // #endregion
+
             // #region ------------------------------------- forest_barrier_edge
             case "forestbarrieredge_raccoon1":
                 RPGMovement.FindChar("raccoon1").LookAtPlayer();

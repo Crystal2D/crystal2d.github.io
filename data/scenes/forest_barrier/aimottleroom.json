@@ -12,7 +12,12 @@
         ],
         "sprites/faces/aimottle",
         "audio/se/door_5",
-        "audio/bgm/aimottle"
+        "audio/bgm/aimottle",
+        "sprites/illusts/aimottle_1",
+        "sprites/illusts/aimottle_2",
+        "sprites/illusts/aimottle_3",
+        "sprites/illusts/aimottle_4",
+        "sprites/illusts/aimottle_5"
     ],
     "gameObjects": [
         {

@@ -534,5 +534,45 @@
             "src": "illusts\\blank2.png",
             "sprite": { "pivot": { } }
         }
+    },
+    {
+        "path": "sprites/illusts/aimottle_1",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\aimottle_1.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/aimottle_2",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\aimottle_2.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/aimottle_3",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\aimottle_3.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/aimottle_4",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\aimottle_4.png",
+            "sprite": { "pivot": { } }
+        }
+    },
+    {
+        "path": "sprites/illusts/aimottle_5",
+        "type": "Texture",
+        "args": {
+            "src": "illusts\\aimottle_5.png",
+            "sprite": { "pivot": { } }
+        }
     }
 ]
